@@ -42,7 +42,7 @@ function HeroCase() {
         <span className="muted">Food app checkout · 1 min</span>
       </div>
       <div style={{ position: 'relative' }}>
-        <span style={{ position: 'absolute', zIndex: 5, right: -8, top: 70, background: 'var(--red)', color: '#fff', fontWeight: 700, fontSize: 12.5, padding: '6px 10px', borderRadius: 10, boxShadow: '0 8px 20px rgba(239,79,76,0.35)' }}>62% quit here</span>
+        <span style={{ position: 'absolute', zIndex: 5, right: -10, top: -14, background: 'var(--red)', color: '#fff', fontWeight: 700, fontSize: 12.5, padding: '6px 10px', borderRadius: 10, boxShadow: '0 8px 20px rgba(239,79,76,0.35)' }}>62% quit here</span>
         <Phone inspect={!won} picked={won ? null : picked} solvedEl={won ? 'payments' : null} onPick={pick} label="Tiffinly checkout. Tap what's broken.">
           <CheckoutScene fixes={[]} />
         </Phone>

@@ -379,7 +379,7 @@ p { margin: 0; }
 
 /* stat */
 .stat-num { font-family: var(--font-head); font-weight: 750; font-size: 44px; letter-spacing: -0.045em; line-height: 1; }
-.stat-unit { font-weight: 650; font-size: 15px; margin-left: 4px; }
+.stat-unit { font-family: var(--font-body); font-weight: 600; font-size: 15px; margin-left: 6px; letter-spacing: 0; }
 
 /* law page */
 .law-hero { padding: 48px 0 24px; }
@@ -412,3 +412,11 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 .spin { animation: spin 0.9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .hide-sm{} @media (max-width:640px){.hide-sm{display:none}}
+.phone.inspect button:disabled, .phone.inspect input { pointer-events: none; }
+@media (max-width: 640px) {
+  .sherlock-head { flex-wrap: wrap; }
+  .sherlock-head > .btn { width: 100%; }
+  .player-phone { max-width: 272px !important; }
+  .phone { border-radius: 38px; padding: 8px; }
+  .phone-screen { border-radius: 30px; }
+}

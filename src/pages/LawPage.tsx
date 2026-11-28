@@ -82,7 +82,7 @@ export default function LawPage() {
             <div className="eyebrow" style={{ marginBottom: 8 }}>Quick check</div>
             <h2 className="h3" style={{ fontSize: 20, marginBottom: 14 }}>{law.q.scenario} Which law explains it?</h2>
             <div className="stack" style={{ gap: 8 }}>
-              {law.q.options.map((o) => {
+              {[...law.q.options.slice(idx % 4), ...law.q.options.slice(0, idx % 4)].map((o) => {
                 const state = ans ? (o === law.id ? 'right' : o === ans ? 'wrong' : '') : ''
                 return (
                   <button key={o} className={`choice ${state}`} disabled={!!ans} onClick={() => choose(o)}>

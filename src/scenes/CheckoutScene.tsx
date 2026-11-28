@@ -65,10 +65,9 @@ export function CheckoutScene({ fixes, onEvent }: SceneProps) {
             </button>
           )}
         </div>
-        <div style={{ marginTop: 'auto' }}>
+        <div style={{ marginTop: 'auto', borderRadius: 14 }} data-el="pay">
           <button
             type="button"
-            data-el="pay"
             className="app-btn"
             disabled={!sel}
             style={has('bigger-pay') ? { padding: 20, fontSize: 17 } : undefined}

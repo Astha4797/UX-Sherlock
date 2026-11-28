@@ -215,7 +215,7 @@ export const CASES: CaseDef[] = [
     explain: 'Every shopping app puts the cart top right with a cart icon. Here, that spot opens offers, and the cart hides as “Joy”. People follow habits from other apps.',
     evidence: {
       heat: [
-        { x: 88, y: 8, s: 120, w: 0.95 }, { x: 70, y: 9, s: 70, w: 0.35 }, { x: 80, y: 40, s: 90, w: 0.6 }, { x: 80, y: 55, s: 80, w: 0.5 },
+        { x: 89, y: 5.5, s: 110, w: 0.95 }, { x: 76, y: 6, s: 60, w: 0.35 }, { x: 80, y: 40, s: 90, w: 0.6 }, { x: 80, y: 55, s: 80, w: 0.5 },
         { x: 12, y: 95, s: 60, w: 0.2 }, { x: 37, y: 95, s: 70, w: 0.3 },
       ],
       heatSummary: 'After adding items, most people tap the top-right bag icon. It opens offers, not the cart. Few try “Joy”.',
@@ -405,7 +405,7 @@ export function simulate(c: CaseDef, fixIds: string[]) {
   const noise = ((seed % 13) - 6) / 10
   const before = c.base
   let after = c.lowerIsBetter ? before - gain + noise * 0.2 : before + gain + noise
-  after = Math.max(0.5, Math.min(97, Math.round(after * 10) / 10))
+  after = Math.max(0.5, Math.min(97, c.lowerIsBetter ? Math.round(after * 10) / 10 : Math.round(after)))
   const improvement = c.lowerIsBetter ? before - after : after - before
   const pass = improvement >= c.passDiff
   const confidence = improvement >= c.passDiff ? 'Strong' : improvement >= c.passDiff / 2 ? 'Some' : 'None'

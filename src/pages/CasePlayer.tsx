@@ -620,8 +620,8 @@ function TestStep({ c, p, lawName }: { c: CaseDef; p: CaseProgress; lawName: str
             ))}
           </div>
           <div className="row wrap-row">
-            <span className={`pill`}><span className={`dot ${res.pass ? 'green' : 'amber'}`} />{c.lowerIsBetter ? `${res.improvement} points fewer` : `${res.improvement >= 0 ? '+' : ''}${res.improvement} points`}</span>
-            <span className="pill"><Term id="confidence">Confidence</Term>: {res.confidence}</span>
+            <span className="pill"><span className={`dot ${res.pass ? 'green' : 'amber'}`} />{c.lowerIsBetter ? `${res.improvement} fewer per 100 payments` : `${res.improvement >= 0 ? '+' : ''}${res.improvement} more per 100 people`}</span>
+            <span className="pill"><span><Term id="confidence">Confidence</Term>: {res.confidence}</span></span>
           </div>
           <div className={`feedback ${res.pass ? 'good' : 'info'}`}>
             {res.pass ? <Check size={20} style={{ flex: 'none', marginTop: 2 }} /> : <Lightbulb size={20} style={{ flex: 'none', marginTop: 2 }} />}
