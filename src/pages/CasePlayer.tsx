@@ -105,7 +105,7 @@ function Player({ c }: { c: CaseDef }) {
 }
 
 /* -------- shared phone stage, driven by a tiny event bus -------- */
-type StageState = { inspect?: boolean; picked?: string | null; solved?: string | null; heat?: boolean; fixes?: string[]; key?: number }
+type StageState = { locked?: boolean; inspect?: boolean; picked?: string | null; solved?: string | null; heat?: boolean; fixes?: string[]; key?: number }
 const stageListeners = new Set<(s: StageState) => void>()
 const sceneEvents = new Set<(e: string) => void>()
 let stageState: StageState = {}
@@ -114,6 +114,7 @@ function setStage(s: StageState) {
   stageListeners.forEach((l) => l(s))
 }
 let pickHandler: ((id: string) => void) | null = null
+let startHandler: (() => void) | null = null
 
 function StagePhone({ c }: { c: CaseDef; p: CaseProgress }) {
   const [s, setS] = useState<StageState>(stageState)
@@ -130,6 +131,7 @@ function StagePhone({ c }: { c: CaseDef; p: CaseProgress }) {
         <span className="tile sm violet"><CaseIcon icon={c.icon} size={16} /></span>
         <span className="small"><b>{c.app}</b> <span className="muted">· {c.appKind}</span></span>
       </div>
+      <div style={{ position: 'relative', maxWidth: 340, margin: '0 auto' }}>
       <Phone
         inspect={s.inspect}
         picked={s.picked}
@@ -140,6 +142,17 @@ function StagePhone({ c }: { c: CaseDef; p: CaseProgress }) {
       >
         <Scene key={`${s.key ?? 0}-${(s.fixes ?? []).join(',')}`} fixes={s.fixes ?? []} onEvent={(e) => sceneEvents.forEach((l) => l(e))} />
       </Phone>
+      <AnimatePresence>
+        {s.locked && (
+          <motion.div className="phone-gate" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <span className="tile blue lg"><Timer size={26} /></span>
+            <b>Read your task first</b>
+            <span className="small muted">The timer starts when you press Start.</span>
+            <button className="btn btn-primary" onClick={() => startHandler?.()}>Start <ArrowRight size={16} /></button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      </div>
       {s.inspect && <p className="small muted" style={{ textAlign: 'center', marginTop: 10 }}><MousePointerClick size={14} style={{ display: 'inline', verticalAlign: -2 }} /> Tap the part that’s broken</p>}
     </>
   )
@@ -206,17 +219,32 @@ function PanelHead({ c, eyebrow, title }: { c: CaseDef; eyebrow: string; title: 
 
 /* -------- Step 1: Scene -------- */
 function SceneStep({ c, p, onNext }: { c: CaseDef; p: CaseProgress; onNext: () => void }) {
-  const start = useRef(performance.now())
+  const start = useRef(0)
+  const [started, setStarted] = useState(false)
   const [done, setDone] = useState<number | null>(null)
   const [extra, setExtra] = useState(0)
   const [late, setLate] = useState(false)
   useEffect(() => {
-    setStage({ fixes: [], key: Date.now() })
+    setStage({ fixes: [], key: Date.now(), locked: true })
+  }, [])
+  const begin = () => {
+    setStage({ fixes: [], key: Date.now(), locked: false })
     start.current = performance.now()
+    setStarted(true)
+  }
+  useEffect(() => {
+    startHandler = begin
+    return () => {
+      startHandler = null
+    }
+  })
+  useEffect(() => {
+    if (!started) return
     const t = window.setTimeout(() => setLate(true), 15000)
     return () => clearTimeout(t)
-  }, [])
+  }, [started])
   useSceneEvents((e) => {
+    if (!started) return
     if (e === 'extra-tap') setExtra((n) => n + 1)
     if (e === 'done' && done === null) {
       const ms = performance.now() - start.current
@@ -237,9 +265,10 @@ function SceneStep({ c, p, onNext }: { c: CaseDef; p: CaseProgress; onNext: () =
           <Target size={20} style={{ flex: 'none', marginTop: 1 }} />
           <div>
             <b>Your task:</b> {c.task}
-            <div className="small" style={{ opacity: 0.8, marginTop: 2 }}>Use the phone like a real customer. We’ll time you.</div>
+            <div className="small" style={{ opacity: 0.8, marginTop: 2 }}>Use the phone like a real customer. We’ll time you from the moment you press Start.</div>
           </div>
         </div>
+        {started && done === null && <LiveTimer from={start.current} />}
         <AnimatePresence>
           {done !== null && (
             <motion.div className="feedback good" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
@@ -253,12 +282,29 @@ function SceneStep({ c, p, onNext }: { c: CaseDef; p: CaseProgress; onNext: () =
         <Sherlock c={c} p={p} stepKey={0} intro="Just play. Ask if you want a pointer." />
       </div>
       <div className="sticky-cta stack" style={{ gap: 8 }}>
+        {!started ? (
+          <button className="btn btn-primary btn-lg btn-block" onClick={begin}><Timer size={18} /> I’m ready, start the timer</button>
+        ) : (
         <button className="btn btn-primary btn-lg btn-block" disabled={done === null && !late} onClick={onNext}>
           Next: check the evidence <ArrowRight size={18} />
         </button>
+        )}
         {done === null && late && <p className="tiny muted" style={{ textAlign: 'center' }}>Can’t finish? That’s a clue too. You can go on.</p>}
-        {done === null && !late && <p className="tiny muted" style={{ textAlign: 'center' }}>Finish the task on the phone to go on.</p>}
+        {started && done === null && !late && <p className="tiny muted" style={{ textAlign: 'center' }}>Finish the task on the phone to go on.</p>}
       </div>
+    </div>
+  )
+}
+
+function LiveTimer({ from }: { from: number }) {
+  const [now, setNow] = useState(performance.now())
+  useEffect(() => {
+    const t = window.setInterval(() => setNow(performance.now()), 100)
+    return () => clearInterval(t)
+  }, [])
+  return (
+    <div className="row small" style={{ gap: 8, fontWeight: 600 }} aria-live="off">
+      <span className="dot red" /> Timer running <span className="mono">{((now - from) / 1000).toFixed(1)} s</span>
     </div>
   )
 }
@@ -328,7 +374,7 @@ function EvidenceStep({ c, p, onNext }: { c: CaseDef; p: CaseProgress; onNext: (
                 <b className="small" style={{ textAlign: 'right' }}>{f.n.toLocaleString('en-IN')}</b>
               </div>
             ))}
-            <div className="feedback bad small" style={{ marginTop: 4 }}><AlertTriangle size={16} style={{ flex: 'none', marginTop: 2 }} /> Biggest <Term id="dropoff">drop-off</Term>: {c.evidence.funnelNote}</div>
+            <div className="feedback bad small" style={{ marginTop: 4 }}><AlertTriangle size={16} style={{ flex: 'none', marginTop: 2 }} /><div>Biggest <Term id="dropoff">drop-off</Term>: {c.evidence.funnelNote}</div></div>
           </motion.div>
         )}
         {tab === 'quotes' && (
@@ -414,7 +460,7 @@ function CulpritStep({ c, p, onNext }: { c: CaseDef; p: CaseProgress; onNext: ()
               aria-label="Part of the screen"
               value={picked ?? ''}
               onChange={(e) => { setPicked(e.target.value || null); setFb(null) }}
-              style={{ width: '100%', minHeight: 48, borderRadius: 14, border: `1.5px solid ${picked ? 'var(--red)' : 'var(--line)'}`, padding: '0 14px', fontSize: 15, background: '#fff', fontFamily: 'inherit' }}
+              style={{ width: '100%', minHeight: 48, borderRadius: 14, border: `1.5px solid ${picked ? 'var(--blue)' : 'var(--line)'}`, padding: '0 14px', fontSize: 15, background: '#fff', fontFamily: 'inherit' }}
             >
               <option value="">Choose a part of the screen…</option>
               {c.elements.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
@@ -468,7 +514,7 @@ function CulpritStep({ c, p, onNext }: { c: CaseDef; p: CaseProgress; onNext: ()
           <button className="btn btn-primary btn-lg btn-block" onClick={onNext}>Next: fix it <ArrowRight size={18} /></button>
         ) : (
           <>
-            <button className="btn btn-primary btn-lg btn-block" disabled={!picked || !law} onClick={submit}>Accuse</button>
+            <button className="btn btn-primary btn-lg btn-block" disabled={!picked || !law} onClick={submit}>Check my answer</button>
             {missing && <p className="tiny muted" style={{ textAlign: 'center', marginTop: 6 }}>{missing}</p>}
           </>
         )}
@@ -527,16 +573,32 @@ function TestStep({ c, p, lawName }: { c: CaseDef; p: CaseProgress; lawName: str
   const [line, setLine] = useState(0)
   const [mine, setMine] = useState<number | null>(null)
   const extra = useRef(0)
-  const start = useRef(performance.now())
+  const start = useRef(0)
+  const [started, setStarted] = useState(false)
   const res = useMemo(() => simulate(c, p.fixes), [c, p.fixes])
 
   useEffect(() => {
-    setStage({ fixes: p.fixes, key: 4 })
-    start.current = performance.now()
+    setStage({ fixes: p.fixes, key: 4, locked: true })
   }, [p.fixes])
+  const begin = () => {
+    setStage({ fixes: p.fixes, key: Date.now(), locked: false })
+    extra.current = 0
+    start.current = performance.now()
+    setStarted(true)
+  }
+  useEffect(() => {
+    startHandler = begin
+    return () => {
+      startHandler = null
+    }
+  })
+  const runTest = () => {
+    setStage({ fixes: p.fixes, key: 4, locked: false })
+    run()
+  }
 
   useSceneEvents((e) => {
-    if (stage !== 'try') return
+    if (stage !== 'try' || !started) return
     if (e === 'extra-tap') extra.current++
     if (e === 'done' && mine === null) {
       const ms = Math.round(performance.now() - start.current)
@@ -581,6 +643,8 @@ function TestStep({ c, p, lawName }: { c: CaseDef; p: CaseProgress; lawName: str
             <Target size={20} style={{ flex: 'none', marginTop: 1 }} />
             <div><b>Feel it first.</b> Do the same task on your fixed screen: {c.task.toLowerCase()}</div>
           </div>
+          {!started && <button className="btn btn-ink btn-block" onClick={begin}><Timer size={17} /> Start the timer</button>}
+          {started && mine === null && <LiveTimer from={start.current} />}
           {mine !== null && (
             <motion.div className="feedback good" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
               <Timer size={20} style={{ flex: 'none' }} />
@@ -633,7 +697,7 @@ function TestStep({ c, p, lawName }: { c: CaseDef; p: CaseProgress; lawName: str
         </motion.div>
       )}
       <div className="sticky-cta" style={{ marginTop: 16 }}>
-        {stage === 'try' && <button className="btn btn-primary btn-lg btn-block" onClick={run}><FlaskConical size={18} /> Run the A/B test</button>}
+        {stage === 'try' && <button className="btn btn-primary btn-lg btn-block" onClick={runTest}><FlaskConical size={18} /> Run the A/B test</button>}
         {stage === 'running' && <button className="btn btn-primary btn-lg btn-block" disabled>Running the test…</button>}
         {stage === 'result' && res.pass && <button className="btn btn-primary btn-lg btn-block" onClick={finish}>See your case report <ArrowRight size={18} /></button>}
         {stage === 'result' && !res.pass && <button className="btn btn-primary btn-lg btn-block" onClick={() => updateCase(c.slug, { step: 3 })}><Undo2 size={18} /> Try another fix</button>}

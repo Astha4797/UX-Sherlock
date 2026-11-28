@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Search, Flame, Lightbulb, Check, Eye, MousePointerClick, FlaskConical, Wrench, ArrowRight, ShieldCheck, BookOpen, Sparkles, Zap, Target, Timer, ChevronRight } from 'lucide-react'
+import { Search, Flame, Lightbulb, Check, X, Eye, MousePointerClick, FlaskConical, Wrench, ArrowRight, ShieldCheck, BookOpen, Sparkles, Zap, Target, Timer, ChevronRight } from 'lucide-react'
 import { Phone } from '../components/Phone'
-import { Blobs, CaseIcon, Term } from '../components/ui'
+import { Blobs, CaseIcon } from '../components/ui'
 import { CheckoutScene } from '../scenes/CheckoutScene'
 import { CASES } from '../data/cases'
 import { LAWS, LAW } from '../data/laws'
@@ -19,63 +19,85 @@ const TILES = [
   { I: Eye, color: 'var(--violet)', style: { left: 14, top: 400, '--rot': '3deg' }, sm: true },
 ]
 
+const HERO_HINTS = ['Where would a hungry shopper slow down before paying?', 'Look at the part with the most things to read.', 'Count how many choices people must make.']
+
 function HeroCase() {
   const [taps, setTaps] = useState(0)
   const [picked, setPicked] = useState<string | null>(null)
   const [won, setWon] = useState(false)
+  const [checked, setChecked] = useState(false)
+  const [hints, setHints] = useState(0)
   const pick = (id: string) => {
     if (won) return
     setTaps((t) => t + 1)
     setPicked(id)
-    if (id === 'payments') setWon(true)
+    setChecked(false)
   }
+  const check = () => {
+    setChecked(true)
+    if (picked === 'payments') setWon(true)
+  }
+  const PART_NAMES: Record<string, string> = { header: 'Top bar', order: 'Order summary', coupon: 'Coupon note', payments: 'Payment options', pay: 'Pay button' }
   const wrongMsg: Record<string, string> = {
-    header: 'Not the top bar. Hint: count the choices.',
-    order: 'The order looks fine. Hint: count the choices.',
-    coupon: 'The coupon is harmless. Hint: count the choices.',
+    header: 'The top bar is fine.',
+    order: 'The order summary is clear.',
+    coupon: 'The coupon is harmless.',
     pay: 'The button is easy to hit. People rarely get that far.',
   }
+  const state = won ? 'won' : picked && checked ? 'wrong' : picked ? 'selected' : 'idle'
   return (
     <div className="hero-case">
       <div className="hero-case-label">
         <span className="live"><span className="dot" /> Live case</span>
-        <span className="muted">Food app checkout · 1 min</span>
+        <span className="muted">Food app checkout · 62% quit here</span>
       </div>
-      <div style={{ position: 'relative' }}>
-        <span style={{ position: 'absolute', zIndex: 5, right: -10, top: -14, background: 'var(--red)', color: '#fff', fontWeight: 700, fontSize: 12.5, padding: '6px 10px', borderRadius: 10, boxShadow: '0 8px 20px rgba(239,79,76,0.35)' }}>62% quit here</span>
-        <Phone inspect={!won} picked={won ? null : picked} solvedEl={won ? 'payments' : null} onPick={pick} label="Tiffinly checkout. Tap what's broken.">
-          <CheckoutScene fixes={[]} />
-        </Phone>
-      </div>
-      <div style={{ minHeight: 92, marginTop: 14 }} aria-live="polite">
-        <AnimatePresence mode="wait">
-          {won ? (
-            <motion.div key="won" className="card" style={{ padding: 14 }} initial={{ opacity: 0, y: 10, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}>
+      <div className="card hero-task" aria-live="polite">
+        <AnimatePresence mode="wait" initial={false}>
+          {state === 'won' ? (
+            <motion.div key="won" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}>
               <div className="row" style={{ alignItems: 'flex-start', gap: 10 }}>
                 <span className="tile green sm"><Check size={18} /></span>
-                <div className="grow">
-                  <b>Spot on. 10 choices is too many.</b>
-                  <div className="small muted">That’s <b>Hick’s law</b>. Now fix it and prove it.</div>
+                <div className="grow small" style={{ lineHeight: 1.4 }}>
+                  <b style={{ fontSize: 15 }}>Spot on. 10 choices is too many.</b>
+                  <div className="muted">That’s <b style={{ color: 'var(--ink)' }}>Hick’s law</b>. Now fix it and prove it.</div>
                 </div>
               </div>
               <Link to="/cases/checkout-ghost" className="btn btn-primary btn-sm btn-block" style={{ marginTop: 10 }}>Solve the full case <ArrowRight size={16} /></Link>
             </motion.div>
-          ) : picked ? (
-            <motion.div key={picked + taps} className="feedback bad small" initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: [0, -5, 5, 0] }}>
-              {wrongMsg[picked] ?? 'Not this one.'}
-            </motion.div>
           ) : (
-            <motion.div key="idle" className="row small muted" style={{ justifyContent: 'space-between' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <span><MousePointerClick size={14} style={{ display: 'inline', verticalAlign: -2 }} /> Tap what’s broken on the phone.</span>
-              <span className="mono">Your taps: {taps}</span>
+            <motion.div key="play" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+              <div className="row" style={{ gap: 10, alignItems: 'flex-start' }}>
+                <span className={`tile sm ${state === 'wrong' ? 'red' : 'blue'}`}>{state === 'wrong' ? <X size={17} /> : <MousePointerClick size={17} />}</span>
+                <div className="grow small" style={{ lineHeight: 1.4 }}>
+                  {state === 'idle' && (<><b style={{ fontSize: 15 }}>Your move: tap what’s broken</b><div className="muted">Pick a part of the phone, then check your answer.</div></>)}
+                  {state === 'selected' && (<><b style={{ fontSize: 15 }}>Selected: {PART_NAMES[picked!] ?? picked}</b><div className="muted">Tap another part to change it.</div></>)}
+                  {state === 'wrong' && (<><b style={{ fontSize: 15, color: '#8e1f1d' }}>Not this one.</b><div className="muted">{wrongMsg[picked!] ?? ''} Tap another part.</div></>)}
+                </div>
+                {hints < 3 && (
+                  <button className="btn btn-sm hint-btn" onClick={() => setHints((h) => h + 1)} aria-label={hints ? 'Next hint' : 'Get a hint'}>
+                    <Lightbulb size={15} /> {hints ? 'More' : 'Hint'}
+                  </button>
+                )}
+              </div>
+              {hints > 0 && (
+                <motion.div key={hints} className="hero-hint" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}>
+                  <span className="mono">{['Nudge', 'Clue', 'Strong clue'][hints - 1]}</span> {HERO_HINTS[hints - 1]}
+                </motion.div>
+              )}
+              {state === 'selected' && (
+                <button className="btn btn-primary btn-sm btn-block" style={{ marginTop: 10 }} onClick={check}>Check my answer</button>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
       </div>
+      <Phone inspect={!won} picked={won || checked ? null : picked} solvedEl={won ? 'payments' : null} wrongEl={checked && !won ? picked : null} onPick={pick} label="Tiffinly checkout. Tap what's broken.">
+        <CheckoutScene fixes={[]} />
+      </Phone>
+      <p className="tiny muted mono" style={{ textAlign: 'center', marginTop: 8 }}>Your taps: {taps}</p>
     </div>
   )
 }
-
 export default function Home() {
   const cases = useStore((s) => s.cases)
   const inProgress = CASES.find((c) => cases[c.slug] && !cases[c.slug].solved && cases[c.slug].step > 0)
@@ -104,7 +126,7 @@ export default function Home() {
               <span style={{ color: '#8a93a6' }}>Prove it.</span>
             </motion.h1>
             <motion.p className="lede" style={{ marginTop: 20 }} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.6 }}>
-              Use broken apps. Find what’s wrong. Fix it, and test your fix. Learn <Term id="ux-law">UX laws</Term> by doing them.
+              Use broken apps. Find what’s wrong. Fix it, and test your fix. Learn UX laws by doing them.
             </motion.p>
             <motion.div className="hero-cta" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.6 }}>
               {inProgress ? (

@@ -8,6 +8,7 @@ type Props = {
   inspect?: boolean
   picked?: string | null
   solvedEl?: string | null
+  wrongEl?: string | null
   heat?: HeatPoint[] | null
   onPick?: (id: string) => void
   onAnyTap?: () => void
@@ -15,7 +16,7 @@ type Props = {
   className?: string
 }
 
-export function Phone({ children, inspect, picked, solvedEl, heat, onPick, onAnyTap, label = 'App preview', className = '' }: Props) {
+export function Phone({ children, inspect, picked, solvedEl, wrongEl, heat, onPick, onAnyTap, label = 'App preview', className = '' }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([])
 
@@ -26,6 +27,7 @@ export function Phone({ children, inspect, picked, solvedEl, heat, onPick, onAny
       const id = el.getAttribute('data-el')
       el.classList.toggle('picked', !!picked && id === picked)
       el.classList.toggle('solved-el', !!solvedEl && id === solvedEl)
+      el.classList.toggle('wrong-el', !!wrongEl && id === wrongEl)
     })
   })
 

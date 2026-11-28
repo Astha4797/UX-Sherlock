@@ -23,6 +23,7 @@ export default function Play() {
   const [i, setI] = useState(-1)
   const [answers, setAnswers] = useState<Ans[]>([])
   const [picked, setPicked] = useState<LawId | null>(null)
+  const [sel, setSel] = useState<LawId | null>(null)
   const [hint, setHint] = useState(false)
   const [combo, setCombo] = useState(0)
   const [unlockedNow, setUnlockedNow] = useState(false)
@@ -36,6 +37,7 @@ export default function Play() {
     setI(0)
     setAnswers([])
     setPicked(null)
+    setSel(null)
     setHint(false)
     setCombo(0)
     setUnlockedNow(false)
@@ -61,6 +63,7 @@ export default function Play() {
     } else {
       setI(i + 1)
       setPicked(null)
+      setSel(null)
       setHint(false)
     }
   }
@@ -100,9 +103,9 @@ export default function Play() {
                 <h2 className="h3" style={{ fontSize: 22, lineHeight: 1.3, marginBottom: 18 }}>{q.law.q.scenario}</h2>
                 <div className="stack" style={{ gap: 8 }}>
                   {q.opts.map((o) => {
-                    const st = picked ? (o === q.law.id ? 'right' : o === picked ? 'wrong' : '') : ''
+                    const st = picked ? (o === q.law.id ? 'right' : o === picked ? 'wrong' : '') : o === sel ? 'on' : ''
                     return (
-                      <button key={o} className={`choice ${st}`} disabled={!!picked} onClick={() => choose(o)}>
+                      <button key={o} className={`choice ${st}`} disabled={!!picked} onClick={() => setSel(o)} aria-pressed={o === sel}>
                         <span className="radio-dot" />
                         <span className="grow">
                           {LAW[o].name}
@@ -114,6 +117,7 @@ export default function Play() {
                     )
                   })}
                 </div>
+                {!picked && <button className="btn btn-primary btn-lg btn-block" style={{ marginTop: 14 }} disabled={!sel} onClick={() => sel && choose(sel)}>Check my answer</button>}
                 {!picked && !hint && <button className="btn btn-violet btn-sm" style={{ marginTop: 12 }} onClick={() => setHint(true)}><Lightbulb size={15} /> Hint (half points)</button>}
                 {!picked && hint && <div className="feedback info" style={{ marginTop: 12 }}><Lightbulb size={18} style={{ flex: 'none', marginTop: 2 }} />{q.law.q.hint}</div>}
                 {picked && (

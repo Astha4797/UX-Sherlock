@@ -14,8 +14,10 @@ export default function LawPage() {
   const mastery = useStore((s) => (law ? s.mastery[law.id] ?? 0 : 0))
   const [ans, setAns] = useState<LawId | null>(null)
   const [hint, setHint] = useState(false)
+  const [sel, setSel] = useState<LawId | null>(null)
   useEffect(() => {
     setAns(null)
+    setSel(null)
     setHint(false)
     if (law) document.title = `${law.name}: ${law.short} · UX Sherlock`
   }, [law])
@@ -83,9 +85,9 @@ export default function LawPage() {
             <h2 className="h3" style={{ fontSize: 20, marginBottom: 14 }}>{law.q.scenario} Which law explains it?</h2>
             <div className="stack" style={{ gap: 8 }}>
               {[...law.q.options.slice(idx % 4), ...law.q.options.slice(0, idx % 4)].map((o) => {
-                const state = ans ? (o === law.id ? 'right' : o === ans ? 'wrong' : '') : ''
+                const state = ans ? (o === law.id ? 'right' : o === ans ? 'wrong' : '') : o === sel ? 'on' : ''
                 return (
-                  <button key={o} className={`choice ${state}`} disabled={!!ans} onClick={() => choose(o)}>
+                  <button key={o} className={`choice ${state}`} disabled={!!ans} onClick={() => setSel(o)} aria-pressed={o === sel}>
                     <span className="radio-dot" />
                     <span className="grow">{LAW[o].name}</span>
                     {state === 'right' && <Check size={18} color="var(--green)" />}
@@ -94,6 +96,7 @@ export default function LawPage() {
                 )
               })}
             </div>
+            {!ans && <button className="btn btn-primary btn-block" style={{ marginTop: 14 }} disabled={!sel} onClick={() => sel && choose(sel)}>Check my answer</button>}
             {!ans && !hint && <button className="btn btn-violet btn-sm" style={{ marginTop: 12 }} onClick={() => setHint(true)}><Lightbulb size={15} /> Hint</button>}
             {!ans && hint && <div className="feedback info" style={{ marginTop: 12 }}><Lightbulb size={18} style={{ flex: 'none', marginTop: 2 }} />{law.q.hint}</div>}
             <AnimatePresence>
