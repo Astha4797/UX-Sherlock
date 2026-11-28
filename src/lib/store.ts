@@ -38,9 +38,13 @@ const fresh = (): State => ({ v: 1, cases: {}, xp: 0, days: [], mastery: {}, rou
 let storageOk = true
 function load(): State {
   try {
+    // Every page load starts clean (first case, no XP, nothing solved).
+    // Only the reduce-motion preference survives a refresh.
     const raw = localStorage.getItem(KEY)
-    if (!raw) return fresh()
-    return { ...fresh(), ...JSON.parse(raw) }
+    const prev = raw ? (JSON.parse(raw) as Partial<State>) : {}
+    const s = { ...fresh(), reduceMotion: !!prev.reduceMotion }
+    localStorage.setItem(KEY, JSON.stringify(s))
+    return s
   } catch {
     storageOk = false
     return fresh()
