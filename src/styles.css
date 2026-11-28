@@ -426,11 +426,11 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
   background: rgba(232,236,244,0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
 }
 @media (max-width: 640px) { .phone-gate { inset: 8px; border-radius: 30px; } }
-.hero-task { padding: 12px 14px; margin-bottom: 14px; border-radius: 18px; }
+.hero-task { padding: 12px 14px; margin-top: 14px; border-radius: 18px; }
 .hint-btn { --bg: var(--amber-soft); --fg: var(--amber-ink); border-color: #f7dd9b; }
 .hero-hint { font-size: 13px; color: #6b4a00; background: var(--amber-soft); border-radius: 10px; padding: 8px 10px; margin-top: 8px; overflow: hidden; }
 .hero-hint .mono { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; margin-right: 4px; }
-.hero-case .phone { aspect-ratio: auto; height: clamp(400px, calc(100svh - 300px), 600px); max-width: 310px; }
+.hero-case .phone { aspect-ratio: auto; height: clamp(340px, calc(100svh - 370px), 560px); max-width: 300px; }
 @media (max-width: 780px) { .hero-case .phone { height: 540px; max-width: 300px; } }
 .term { white-space: nowrap; }
 button.step-pill { cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; transition: background 0.15s; }
@@ -440,3 +440,5 @@ button.step-pill:not(:disabled):hover { background: rgba(255,255,255,0.7); borde
 @media (max-width: 860px) { .back-btn { width: 100%; } }
 
 .gate-card { background: #fff; border-radius: 22px; padding: 22px 18px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 8px; text-align: center; width: 100%; max-width: 240px; }
+
+@media (min-width: 781px) { .hero { padding-top: 16px; } .hero-case-label { margin-bottom: 8px; } }
