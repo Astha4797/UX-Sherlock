@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import type { LawId } from '../data/laws'
 
 export type CaseProgress = {
+  maxStep?: number
   step: number // 0 scene, 1 evidence, 2 culprit, 3 fix, 4 test, 5 report
   hints: Record<number, number>
   evidenceSeen: string[]

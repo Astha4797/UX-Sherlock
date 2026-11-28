@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   X, Lightbulb, Check, AlertTriangle, Target, Flame, MessageSquareQuote, BarChart3, Undo2, RotateCcw, FlaskConical,
-  ArrowRight, Share2, Repeat, Star, Lock, Sparkles, Eye, Timer, MousePointerClick, ChevronRight,
+  ArrowRight, ArrowLeft, Share2, Repeat, Star, Lock, Sparkles, Eye, Timer, MousePointerClick, ChevronRight,
 } from 'lucide-react'
 import { CASES, caseBySlug, simulate, isRankUnlocked, RANK_NAMES, type CaseDef } from '../data/cases'
 import { LAW } from '../data/laws'
@@ -45,7 +45,8 @@ function Player({ c }: { c: CaseDef }) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [step])
 
-  const go = (s: number, extra: Partial<CaseProgress> = {}) => updateCase(c.slug, { step: s, ...extra })
+  const reached = Math.max(p.maxStep ?? p.step, p.step)
+  const go = (s: number, extra: Partial<CaseProgress> = {}) => updateCase(c.slug, (cur) => ({ step: s, maxStep: Math.max(cur.maxStep ?? cur.step, cur.step, s), ...extra }))
 
   const leave = () => {
     toast('Progress saved. Pick up any time.')
@@ -62,10 +63,10 @@ function Player({ c }: { c: CaseDef }) {
           </button>
           <div className="steps" aria-label={`Step ${Math.min(step + 1, 5)} of 5`}>
             {STEPS.map((s, i) => (
-              <span key={s} className={`step-pill ${i < step ? 'done' : i === step ? 'current' : ''}`} aria-current={i === step ? 'step' : undefined}>
-                <span className="num">{i < step ? <Check size={12} strokeWidth={3} /> : i + 1}</span>
+              <button key={s} type="button" disabled={i > reached || i === step} onClick={() => go(i)} className={`step-pill ${i === step ? 'current' : i < reached || (i === reached && step === 5) ? 'done' : ''}`} aria-current={i === step ? 'step' : undefined} title={i <= reached && i !== step ? `Go back to ${s}` : undefined}>
+                <span className="num">{i !== step && (i < reached || step === 5) ? <Check size={12} strokeWidth={3} /> : i + 1}</span>
                 {s}
-              </span>
+              </button>
             ))}
           </div>
           <div className="step-compact">
@@ -96,6 +97,11 @@ function Player({ c }: { c: CaseDef }) {
                   {step === 4 && <TestStep c={c} p={p} lawName={law.name} />}
                 </motion.div>
               </AnimatePresence>
+              {step > 0 && (
+                <button className="btn btn-ghost back-btn" onClick={() => go(step - 1)}>
+                  <ArrowLeft size={17} /> Back to {STEPS[step - 1].toLowerCase()}
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -285,7 +291,7 @@ function SceneStep({ c, p, onNext }: { c: CaseDef; p: CaseProgress; onNext: () =
         {!started ? (
           <button className="btn btn-primary btn-lg btn-block" onClick={begin}><Timer size={18} /> I’m ready, start the timer</button>
         ) : (
-        <button className="btn btn-primary btn-lg btn-block" disabled={done === null && !late} onClick={onNext}>
+        <button className="btn btn-primary btn-lg btn-block" disabled={done === null && !late && (p.maxStep ?? 0) < 1} onClick={onNext}>
           Next: check the evidence <ArrowRight size={18} />
         </button>
         )}
@@ -404,7 +410,7 @@ function CulpritStep({ c, p, onNext }: { c: CaseDef; p: CaseProgress; onNext: ()
   const [picked, setPicked] = useState<string | null>(null)
   const [law, setLaw] = useState<string | null>(null)
   const [fb, setFb] = useState<{ ok: boolean; text: string } | null>(null)
-  const [solved, setSolved] = useState(false)
+  const [solved, setSolved] = useState((p.maxStep ?? p.step) > 2)
   const busy = useRef(false)
 
   useEffect(() => {
@@ -643,6 +649,10 @@ function TestStep({ c, p, lawName }: { c: CaseDef; p: CaseProgress; lawName: str
             <Target size={20} style={{ flex: 'none', marginTop: 1 }} />
             <div><b>Feel it first.</b> Do the same task on your fixed screen: {c.task.toLowerCase()}</div>
           </div>
+          <div className="inner row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+            <div className="small"><span className="eyebrow" style={{ display: 'block', marginBottom: 2 }}>Your changes</span>{c.fixes.filter((f) => p.fixes.includes(f.id)).map((f) => f.label).join(' + ')}</div>
+            <button className="btn btn-ghost btn-sm" onClick={() => updateCase(c.slug, { step: 3 })}><Undo2 size={15} /> Change fix</button>
+          </div>
           {!started && <button className="btn btn-ink btn-block" onClick={begin}><Timer size={17} /> Start the timer</button>}
           {started && mine === null && <LiveTimer from={start.current} />}
           {mine !== null && (
@@ -728,7 +738,7 @@ function Report({ c, p }: { c: CaseDef; p: CaseProgress }) {
       /* cancelled */
     }
   }
-  const replay = () => updateCase(c.slug, { step: 0, hints: {}, evidenceSeen: [], culpritWrong: 0, assisted: false, fixes: [], testRuns: 0, beforeMs: undefined, afterMs: undefined, result: undefined })
+  const replay = () => updateCase(c.slug, { step: 0, maxStep: 0, hints: {}, evidenceSeen: [], culpritWrong: 0, assisted: false, fixes: [], testRuns: 0, beforeMs: undefined, afterMs: undefined, result: undefined })
 
   return (
     <div style={{ maxWidth: 820, margin: '0 auto', padding: '32px 0 64px' }}>
