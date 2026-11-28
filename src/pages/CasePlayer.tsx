@@ -111,7 +111,7 @@ function Player({ c }: { c: CaseDef }) {
 }
 
 /* -------- shared phone stage, driven by a tiny event bus -------- */
-type StageState = { locked?: boolean; inspect?: boolean; picked?: string | null; solved?: string | null; heat?: boolean; fixes?: string[]; key?: number }
+type StageState = { task?: string; locked?: boolean; inspect?: boolean; picked?: string | null; solved?: string | null; heat?: boolean; fixes?: string[]; key?: number }
 const stageListeners = new Set<(s: StageState) => void>()
 const sceneEvents = new Set<(e: string) => void>()
 let stageState: StageState = {}
@@ -151,10 +151,13 @@ function StagePhone({ c }: { c: CaseDef; p: CaseProgress }) {
       <AnimatePresence>
         {s.locked && (
           <motion.div className="phone-gate" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <span className="tile blue lg"><Timer size={26} /></span>
-            <b>Read your task first</b>
-            <span className="small muted">The timer starts when you press Start.</span>
-            <button className="btn btn-primary" onClick={() => startHandler?.()}>Start <ArrowRight size={16} /></button>
+            <div className="gate-card">
+              <span className="tile blue lg" style={{ margin: '0 auto' }}><Timer size={26} /></span>
+              <span className="eyebrow">Your task</span>
+              <b style={{ fontSize: 17, fontFamily: 'var(--font-head)', lineHeight: 1.3 }}>{s.task ?? c.task}</b>
+              <span className="tiny muted">The timer starts when you press Start.</span>
+              <button className="btn btn-primary btn-block" onClick={() => startHandler?.()} autoFocus>Start <ArrowRight size={16} /></button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -231,7 +234,7 @@ function SceneStep({ c, p, onNext }: { c: CaseDef; p: CaseProgress; onNext: () =
   const [extra, setExtra] = useState(0)
   const [late, setLate] = useState(false)
   useEffect(() => {
-    setStage({ fixes: [], key: Date.now(), locked: true })
+    setStage({ fixes: [], key: Date.now(), locked: true, task: c.task })
   }, [])
   const begin = () => {
     setStage({ fixes: [], key: Date.now(), locked: false })
@@ -288,8 +291,8 @@ function SceneStep({ c, p, onNext }: { c: CaseDef; p: CaseProgress; onNext: () =
         <Sherlock c={c} p={p} stepKey={0} intro="Just play. Ask if you want a pointer." />
       </div>
       <div className="sticky-cta stack" style={{ gap: 8 }}>
-        {!started ? (
-          <button className="btn btn-primary btn-lg btn-block" onClick={begin}><Timer size={18} /> I’m ready, start the timer</button>
+        {!started && (p.maxStep ?? 0) < 1 ? (
+          <p className="small muted" style={{ textAlign: 'center' }}><Timer size={14} style={{ display: 'inline', verticalAlign: -2 }} /> Read your task, then press <b>Start</b> on the phone.</p>
         ) : (
         <button className="btn btn-primary btn-lg btn-block" disabled={done === null && !late && (p.maxStep ?? 0) < 1} onClick={onNext}>
           Next: check the evidence <ArrowRight size={18} />
@@ -584,7 +587,7 @@ function TestStep({ c, p, lawName }: { c: CaseDef; p: CaseProgress; lawName: str
   const res = useMemo(() => simulate(c, p.fixes), [c, p.fixes])
 
   useEffect(() => {
-    setStage({ fixes: p.fixes, key: 4, locked: true })
+    setStage({ fixes: p.fixes, key: 4, locked: true, task: `Same task, on your fixed screen: ${c.task.charAt(0).toLowerCase()}${c.task.slice(1)}` })
   }, [p.fixes])
   const begin = () => {
     setStage({ fixes: p.fixes, key: Date.now(), locked: false })
@@ -653,7 +656,7 @@ function TestStep({ c, p, lawName }: { c: CaseDef; p: CaseProgress; lawName: str
             <div className="small"><span className="eyebrow" style={{ display: 'block', marginBottom: 2 }}>Your changes</span>{c.fixes.filter((f) => p.fixes.includes(f.id)).map((f) => f.label).join(' + ')}</div>
             <button className="btn btn-ghost btn-sm" onClick={() => updateCase(c.slug, { step: 3 })}><Undo2 size={15} /> Change fix</button>
           </div>
-          {!started && <button className="btn btn-ink btn-block" onClick={begin}><Timer size={17} /> Start the timer</button>}
+          {!started && <p className="small muted"><Timer size={14} style={{ display: 'inline', verticalAlign: -2 }} /> Press <b>Start</b> on the phone when you’re ready.</p>}
           {started && mine === null && <LiveTimer from={start.current} />}
           {mine !== null && (
             <motion.div className="feedback good" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
