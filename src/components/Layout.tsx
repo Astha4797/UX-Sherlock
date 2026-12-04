@@ -1,13 +1,24 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Search, Home, FolderSearch, Zap, BookOpen, Award, Star } from 'lucide-react'
+import { Home, FolderSearch, Zap, BookOpen, Award, Star } from 'lucide-react'
 import { useStore } from '../lib/store'
 import { CASES } from '../data/cases'
+
+// Case-file mark: ink folder, blue tab, "UX" stamped in white. Drawn on a 32px grid.
+export function LogoMark({ size = 34 }: { size?: number }) {
+  return (
+    <svg className="logo-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M2 10.5A2.5 2.5 0 0 1 4.5 8h7l3 3h13A2.5 2.5 0 0 1 30 13.5v12A2.5 2.5 0 0 1 27.5 28h-23A2.5 2.5 0 0 1 2 25.5z" fill="#14161c" />
+      <path d="M2 10.5A2.5 2.5 0 0 1 4.5 8h7l3 3H2z" fill="#3d7bff" />
+      <path d="M7.8 14.5v5.2a3.2 3.2 0 0 0 6.4 0v-5.2M18 14.5l6.4 9.5M24.4 14.5L18 24" fill="none" stroke="#fff" strokeWidth={3.1} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
 
 export function Logo() {
   return (
     <Link to="/" className="logo" aria-label="UX Sherlock home">
-      <span className="tile blue"><Search size={18} strokeWidth={2.6} /></span>
+      <LogoMark />
       UX Sherlock
     </Link>
   )
