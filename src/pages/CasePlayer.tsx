@@ -5,7 +5,7 @@ import {
   X, Lightbulb, Check, AlertTriangle, Target, Flame, MessageSquareQuote, BarChart3, Undo2, RotateCcw, FlaskConical,
   ArrowRight, ArrowLeft, Share2, Repeat, Star, Lock, Sparkles, Eye, Timer, MousePointerClick, ChevronRight,
 } from 'lucide-react'
-import { CASES, caseBySlug, simulate, isRankUnlocked, RANK_NAMES, type CaseDef } from '../data/cases'
+import { bestPossible, fixScore, relativeLift, CASES, caseBySlug, simulate, isRankUnlocked, RANK_NAMES, type CaseDef } from '../data/cases'
 import { LAW } from '../data/laws'
 import { Phone } from '../components/Phone'
 import { Blobs, CaseIcon, CountUp, SimLabel, Term, celebrate, useToast } from '../components/ui'
@@ -683,29 +683,56 @@ function TestStep({ c, p, lawName }: { c: CaseDef; p: CaseProgress; lawName: str
       )}
       {stage === 'result' && (
         <motion.div className="stack" style={{ gap: 16 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-          <div className="row" style={{ justifyContent: 'space-between' }}>
-            <b className="small">{c.metric[0].toUpperCase() + c.metric.slice(1)} {c.lowerIsBetter ? '(lower is better)' : ''}</b>
-            <SimLabel />
-          </div>
-          <div className="ab-bars">
-            {[{ label: 'A · Original', v: res.before, col: '#c9d0dc' }, { label: 'B · Your fix', v: res.after, col: res.pass ? 'var(--green)' : 'var(--amber)' }].map((b, i) => (
-              <div className="ab-col" key={b.label}>
-                <span className="ab-num"><CountUp to={b.v} decimals={c.lowerIsBetter ? 1 : 0} suffix="%" /></span>
-                <motion.div className="ab-bar" style={{ background: b.col, height: `${Math.max(6, (b.v / Math.max(res.before, res.after)) * 150)}px`, transformOrigin: 'bottom' }} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: i * 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
-                <span className="small muted">{b.label}</span>
-              </div>
-            ))}
-          </div>
-          <div className="row wrap-row">
-            <span className="pill"><span className={`dot ${res.pass ? 'green' : 'amber'}`} />{c.lowerIsBetter ? `${res.improvement} fewer per 100 payments` : `${res.improvement >= 0 ? '+' : ''}${res.improvement} more per 100 people`}</span>
-            <span className="pill"><span><Term id="confidence">Confidence</Term>: {res.confidence}</span></span>
-          </div>
-          <div className={`feedback ${res.pass ? 'good' : 'info'}`}>
-            {res.pass ? <Check size={20} style={{ flex: 'none', marginTop: 2 }} /> : <Lightbulb size={20} style={{ flex: 'none', marginTop: 2 }} />}
-            <div>
-              {res.pass ? <><b>Proven.</b> {res.why} {fmt(res.before)} → {fmt(res.after)}.</> : <><b>The number barely moved.</b> {res.why} Try a change that tackles {lawName} head on.</>}
-            </div>
-          </div>
+          {(() => {
+            const best = bestPossible(c)
+            const score = fixScore(c, res.improvement)
+            const lift = relativeLift(res.before, res.after)
+            const M = Math.max(res.before, res.after, best.after) * 1.08
+            const h = (v: number) => Math.max(4, (v / M) * 160)
+            const verdict = score >= 90 ? 'Best possible fix' : score >= 60 ? 'Strong fix' : score > 0 ? 'Partial fix' : 'No real change'
+            return (
+              <>
+                <div className="score-head">
+                  <div>
+                    <div className="eyebrow">Fix score</div>
+                    <div className="score-num"><CountUp to={score} /><span>/100</span></div>
+                    <div className="score-verdict">{verdict}</div>
+                  </div>
+                  <div className="score-lift">
+                    <div className={`lift-num ${res.pass ? 'up' : ''}`}>
+                      {c.lowerIsBetter ? `−${Math.abs(lift)}%` : `${lift >= 0 ? '+' : ''}${lift}%`}
+                    </div>
+                    <div className="small muted">{c.lowerIsBetter ? `fewer ${c.metric}` : `more ${c.metric}`}</div>
+                  </div>
+                </div>
+                <div className="score-track" aria-hidden><motion.div className="score-fill" initial={{ width: 0 }} animate={{ width: `${score}%` }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} /></div>
+                <div className="row" style={{ justifyContent: 'space-between' }}>
+                  <b className="small">{c.metric[0].toUpperCase() + c.metric.slice(1)} {c.lowerIsBetter ? '(lower is better)' : ''}</b>
+                  <SimLabel />
+                </div>
+                <div className="ab-plot">
+                  <div className="ab-best" style={{ bottom: h(best.after) }}><span>Best possible · {fmt(best.after)}</span></div>
+                  {[{ label: 'A · Original', v: res.before, cls: 'old' }, { label: 'B · Your fix', v: res.after, cls: res.pass ? 'win' : 'meh' }].map((b, i) => (
+                    <div className="ab-col" key={b.label}>
+                      <span className="ab-num"><CountUp to={b.v} decimals={c.lowerIsBetter ? 1 : 0} suffix="%" /></span>
+                      <motion.div className={`ab-bar2 ${b.cls}`} style={{ height: h(b.v), transformOrigin: 'bottom' }} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: i * 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }} />
+                    </div>
+                  ))}
+                </div>
+                <div className="ab-labels"><span>A · Original</span><span>B · Your fix</span></div>
+                <div className="row wrap-row">
+                  <span className="pill"><span><Term id="confidence">Confidence</Term>: {res.confidence}</span></span>
+                </div>
+                <div className={`feedback ${res.pass ? 'good' : 'info'}`}>
+                  {res.pass ? <Check size={20} style={{ flex: 'none', marginTop: 2 }} /> : <Lightbulb size={20} style={{ flex: 'none', marginTop: 2 }} />}
+                  <div>
+                    {res.pass ? <><b>Proven.</b> {res.why} {fmt(res.before)} → {fmt(res.after)}.</> : <><b>The number barely moved.</b> {res.why} Try a change that tackles {lawName} head on.</>}
+                  </div>
+                </div>
+                <p className="small muted">Real apps never reach {c.lowerIsBetter ? '0%' : '100%'}. Some people always leave: they were only browsing, or changed their mind. A great fix closes the gap to the best possible result.</p>
+              </>
+            )
+          })()}
           {!res.pass && <Sherlock c={c} p={p} stepKey={4} intro="Want a pointer for your next fix?" />}
         </motion.div>
       )}
@@ -746,7 +773,7 @@ function Report({ c, p }: { c: CaseDef; p: CaseProgress }) {
   return (
     <div style={{ maxWidth: 820, margin: '0 auto', padding: '32px 0 64px' }}>
       <motion.div className="card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} style={{ overflow: 'hidden' }}>
-        <div style={{ padding: '36px 32px 28px', background: 'linear-gradient(135deg, #eef4ff, #f4f0ff 50%, #fff4ea)', textAlign: 'center' }}>
+        <div style={{ padding: '36px 32px 28px', background: 'var(--mist)', borderBottom: '1px solid var(--line)', textAlign: 'center' }}>
           <div className="eyebrow" style={{ marginBottom: 10 }}>Case {c.num} · Solved</div>
           <h1 className="h1" style={{ marginBottom: 14 }}>{c.title}</h1>
           <div className="stars" style={{ justifyContent: 'center', marginBottom: 12 }} aria-label={`${p.stars ?? 1} of 3 stars`}>
@@ -772,8 +799,15 @@ function Report({ c, p }: { c: CaseDef; p: CaseProgress }) {
             <div className="inner"><div className="eyebrow" style={{ marginBottom: 4 }}>Your fix</div>{fixLabels.join(' + ') || '—'}</div>
             <div className="inner">
               <div className="eyebrow" style={{ marginBottom: 4 }}>Result <SimLabel /></div>
-              {res ? <b style={{ fontSize: 22, fontFamily: 'var(--font-head)' }}>{res.before}% → {res.after}%</b> : '—'}
-              <div className="small muted">{c.metric}</div>
+              {res ? (
+                <>
+                  <b style={{ fontSize: 22, fontFamily: 'var(--font-head)' }}>
+                    {c.lowerIsBetter ? `−${Math.abs(relativeLift(res.before, res.after))}%` : `+${relativeLift(res.before, res.after)}%`}
+                  </b>{' '}
+                  <span className="small muted">{c.lowerIsBetter ? 'fewer' : 'more'} {c.metric}</span>
+                  <div className="small muted">{res.before}% → {res.after}% · fix score {fixScore(c, Math.abs(res.after - res.before))}/100</div>
+                </>
+              ) : '—'}
             </div>
             <div className="inner">
               <div className="eyebrow" style={{ marginBottom: 4 }}>You are the evidence</div>

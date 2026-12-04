@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Search, Flame, Lightbulb, Check, X, MousePointerClick, FlaskConical, Wrench, ArrowRight, ShieldCheck, BookOpen, Sparkles, Zap, Target, Timer, ChevronRight } from 'lucide-react'
 import { Phone } from '../components/Phone'
 import { Blobs, CaseIcon } from '../components/ui'
-import { Mascot, FlowLoop, MiniLoops, ORBIT } from '../components/HeroArt'
 import { CheckoutScene } from '../scenes/CheckoutScene'
 import { CASES } from '../data/cases'
 import { LAWS, LAW } from '../data/laws'
@@ -38,11 +37,27 @@ function HeroCase() {
   }
   const state = won ? 'won' : picked && checked ? 'wrong' : picked ? 'selected' : 'idle'
   return (
+    <div className="hero-duo">
+      <aside className="case-file card" aria-label="Case file 001">
+        <div className="cf-top"><span className="eyebrow">Case file · 001</span><span className="live"><span className="dot" /> Open</span></div>
+        <div className="cf-title">The checkout ghost</div>
+        <dl className="cf-dl">
+          <div><dt>Client</dt><dd>Tiffinly · food delivery</dd></div>
+          <div><dt>Symptom</dt><dd>62% quit at payment</dd></div>
+          <div><dt>Suspect</dt><dd>{won ? 'Payment list · Hick’s law' : 'Unknown'}</dd></div>
+        </dl>
+        <div className="cf-funnel" aria-label="Funnel: 1000 opened cart, 820 reached checkout, 410 picked a payment, 312 paid">
+          <div className="eyebrow" style={{ marginBottom: 8 }}>Funnel · simulated</div>
+          {[['Opened cart', 1000], ['Checkout', 820], ['Picked payment', 410], ['Paid', 312]].map(([l, n], i) => (
+            <div className="cf-bar" key={l as string}>
+              <span>{l}</span>
+              <div className="cf-track"><motion.div className={`cf-fill ${i === 2 ? 'drop' : ''}`} initial={{ width: 0 }} animate={{ width: `${((n as number) / 1000) * 100}%` }} transition={{ delay: 0.2 + i * 0.08, duration: 0.5 }} /></div>
+              <b>{n}</b>
+            </div>
+          ))}
+        </div>
+      </aside>
     <div className="hero-case">
-      <div className="hero-case-label">
-        <span className="live"><span className="dot" /> Live case</span>
-        <span className="muted">Food app checkout · 62% quit here</span>
-      </div>
       <Phone inspect={!won} picked={won || checked ? null : picked} solvedEl={won ? 'payments' : null} wrongEl={checked && !won ? picked : null} onPick={pick} label="Tiffinly checkout. Tap what's broken.">
         <CheckoutScene fixes={[]} />
       </Phone>
@@ -87,6 +102,7 @@ function HeroCase() {
         </AnimatePresence>
       </div>
     </div>
+    </div>
   )
 }
 export default function Home() {
@@ -96,48 +112,30 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <Blobs preset="morning" />
-        <div className="wrap hero2">
-          <div className="hero2-left">
-            <motion.div className="mascot-wrap" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 200, damping: 16 }}>
-              {ORBIT.map(({ I, color, cls }) => (
-                <span key={cls} className={`float-tile sm orbit ${cls}`} aria-hidden><I size={20} color={color} strokeWidth={2.2} /></span>
-              ))}
-              <Mascot />
-            </motion.div>
-            <motion.h1 className="h-hero hero2-title" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
-              Find it. Fix it.<br /><span style={{ color: 'var(--blue)' }}>Prove it.</span>
-            </motion.h1>
-            <motion.p className="lede hero2-lede" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
-              Play broken apps. Learn UX laws by fixing them.
-            </motion.p>
-            <motion.div className="hero-cta hero2-cta" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.6 }}>
+      <section className="hero hero3">
+        <div className="wrap hero3-grid">
+          <motion.div className="hero3-left" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
+            <div className="eyebrow">Case-based UX training</div>
+            <h1 className="h-hero hero3-title">Find what’s broken.<br />Prove the fix.</h1>
+            <p className="lede hero3-lede">Real app screens with real UX problems. Spot the flaw, fix it, and test it on thousands of simulated users. You learn 15 UX laws by using them.</p>
+            <div className="hero-cta hero3-cta">
               {inProgress ? (
                 <Link to={`/cases/${inProgress.slug}`} className="btn btn-primary btn-lg">Continue case {inProgress.num} <ArrowRight size={18} /></Link>
               ) : (
-                <Link to={solvedCount ? '/cases' : '/cases/checkout-ghost'} className="btn btn-primary btn-lg">{solvedCount ? 'Pick your next case' : 'Play the first case'} <ArrowRight size={18} /></Link>
+                <Link to={solvedCount ? '/cases' : '/cases/checkout-ghost'} className="btn btn-primary btn-lg">{solvedCount ? 'Pick your next case' : 'Open case 001'} <ArrowRight size={18} /></Link>
               )}
-              <span className="small muted">Free · no sign-up · beginner friendly</span>
-            </motion.div>
-          </div>
-          <motion.div className="hero2-right" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
-            <FlowLoop />
-            <MiniLoops />
+              <Link to="/play" className="btn btn-ghost btn-lg"><Zap size={17} /> 2-minute round</Link>
+            </div>
+            <div className="hud-row" aria-label="What you get">
+              <div><b>5</b><span>cases</span></div>
+              <div><b>15</b><span>UX laws</span></div>
+              <div><b>~4 min</b><span>per case</span></div>
+              <div><b>Free</b><span>no sign-up</span></div>
+            </div>
           </motion.div>
-        </div>
-      </section>
-
-      {/* Try it now: the 30-second playable case */}
-      <section className="section try-now">
-        <div className="wrap try-grid">
-          <motion.div {...fadeUp}>
-            <div className="eyebrow" style={{ marginBottom: 10 }}>Try it now · 30 seconds</div>
-            <h2 className="h1">Spot what’s broken.</h2>
-            <p className="lede" style={{ marginTop: 12 }}>62% of people quit this checkout. Tap the part you think is the problem, then check your answer.</p>
-            <Link to="/play" className="btn btn-ink" style={{ marginTop: 20 }}><Zap size={16} /> Or try a 2-minute round</Link>
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+            <HeroCase />
           </motion.div>
-          <motion.div {...fadeUp}><HeroCase /></motion.div>
         </div>
       </section>
 
