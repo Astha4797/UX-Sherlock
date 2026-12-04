@@ -56,7 +56,7 @@ export default function Cases() {
                     )
                   return (
                     <motion.div key={c.slug} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}>
-                      <Link to={`/cases/${c.slug}`} className={`card case-card lift ${featured ? 'featured' : ''}`}>
+                      <Link to={`/cases/${c.slug}`} className={`card case-card lift fc-${i % 4} ${featured ? 'featured' : ''}`}>
                         <div className="row" style={{ justifyContent: 'space-between' }}>
                           <span className={`tile sm ${featured ? '' : 'soft'}`} style={featured ? { background: 'rgba(255,255,255,0.25)' } : undefined}><CaseIcon icon={c.icon} size={18} /></span>
                           {p?.solved ? (

@@ -505,9 +505,9 @@ button.step-pill:not(:disabled):hover { background: rgba(255,255,255,0.7); borde
 .ab { display: grid; gap: 8px; }
 .ab-row { display: grid; grid-template-columns: 14px 1fr 38px; gap: 8px; align-items: center; font-size: 13px; }
 .ab-track { height: 12px; background: var(--mist); border-radius: 999px; overflow: hidden; }
-.ab-bar { height: 100%; border-radius: 999px; }
-.ab-bar.old { background: #b8bfcc; }
-.ab-bar.new { background: var(--green); }
+.ab .ab-bar { height: 100%; border-radius: 999px; }
+.ab .ab-bar.old { background: #b8bfcc; }
+.ab .ab-bar.new { background: var(--green); }
 .green-ink { color: #12804b; }
 
 .mini-loops { display: grid; gap: 16px; grid-template-rows: 1fr 1fr; }
@@ -621,3 +621,111 @@ button.step-pill:not(:disabled):hover { background: rgba(255,255,255,0.7); borde
 .tf-paybtn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 14px; padding: 13px; font-weight: 750; font-size: 15px; color: #fff; background: linear-gradient(90deg, #ff8a3d, #ff4d2e); box-shadow: 0 6px 16px rgba(255,77,46,.35); }
 .tf-paybtn:disabled { background: linear-gradient(90deg, #ffc9a8, #ffb3a1); box-shadow: none; }
 .tf-paybar.big .tf-paybtn { padding: 19px; font-size: 17px; }
+
+/* =====================================================================
+   "Folder" theme (Dec 2026, from Astha's reference video).
+   Theme + interactions only: same layout and content as V0.2.
+   Rich deep gradients (indigo, coral, steel) on a cool grey page,
+   glossy surfaces, folder cards whose object lifts out on hover.
+   ===================================================================== */
+:root {
+  --blue: #4a3aff; --blue-deep: #2b1fb0; --blue-soft: #ecebff;
+  --violet: #7b5cff; --violet-ink: #4a32d6; --violet-soft: #efecff;
+  --red: #e5484d; --red-soft: #fdecec;
+  --amber: #f08a3c; --amber-ink: #a4501a; --amber-soft: #fff1e6;
+  --green: #12a874; --green-soft: #e4f6ee;
+  --ink: #0f1016; --ink-2: #2f313b; --muted: #636674; --line: #dfe1e7; --mist: #eceef2;
+  --shadow-sm: 0 1px 2px rgba(15,16,22,.06), 0 2px 6px rgba(15,16,22,.04);
+  --shadow: 0 2px 4px rgba(15,16,22,.05), 0 14px 34px rgba(15,16,22,.10);
+  --shadow-lg: 0 4px 10px rgba(15,16,22,.08), 0 30px 70px rgba(15,16,22,.20);
+  --g-indigo: linear-gradient(150deg, #8f7bff 0%, #4a3aff 38%, #1d1690 100%);
+  --g-coral: linear-gradient(150deg, #ffb36b 0%, #ff6a3d 45%, #d8265a 100%);
+  --g-steel: linear-gradient(150deg, #e6eef8 0%, #8fb0d8 40%, #22324f 100%);
+  --g-emerald: linear-gradient(150deg, #9af0cf 0%, #18b383 45%, #0b5a49 100%);
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+}
+body { background: var(--mist); }
+::selection { background: #d9d4ff; }
+.blob { opacity: .22; filter: blur(110px); }
+.blob.sky { background: #8f7bff; } .blob.butter { background: #ffb36b; } .blob.peach { background: #ff8a5c; } .blob.lilac { background: #a9bce0; } .blob.pink { background: #ff7a9a; opacity: .14; }
+.nav.scrolled { background: rgba(236,238,242,.8); }
+.h-hero, .h1 { letter-spacing: -0.045em; }
+
+/* buttons: glossy deep gradient */
+.btn-primary { background: linear-gradient(160deg, #6f5cff 0%, #4a3aff 45%, #2b1fb0 100%); box-shadow: 0 10px 24px rgba(74,58,255,.32), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(0,0,0,.15); }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 14px 30px rgba(74,58,255,.42), inset 0 1px 0 rgba(255,255,255,.3); transform: translateY(-1px); }
+.btn-ink { background: linear-gradient(160deg, #2a2c38, #0f1016); box-shadow: 0 10px 22px rgba(15,16,22,.25), inset 0 1px 0 rgba(255,255,255,.12); }
+.btn-ghost { background: #fff; }
+
+/* surfaces */
+.card { border: 1px solid rgba(15,16,22,.06); box-shadow: var(--shadow); border-radius: 22px; }
+.pill { background: #fff; }
+
+/* icon tiles: glossy gradient chips */
+.tile { box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 6px rgba(0,0,0,.12), 0 6px 14px rgba(15,16,22,.14) !important; }
+.tile.blue { background: var(--g-indigo); }
+.tile.violet { background: linear-gradient(150deg, #b6a6ff, #7b5cff 50%, #3d27b8); }
+.tile.red { background: var(--g-coral); }
+.tile.amber { background: linear-gradient(150deg, #ffd08a, #f08a3c 55%, #b9461c); }
+.tile.green { background: var(--g-emerald); }
+.tile.ink { background: linear-gradient(150deg, #3a3d4c, #0f1016); }
+.tile.soft { box-shadow: none !important; }
+.logo .tile { background: var(--g-indigo); }
+.float-tile { border: 1px solid rgba(15,16,22,.05); box-shadow: 0 18px 40px rgba(15,16,22,.12), inset 0 1px 0 #fff; }
+
+/* ---------- folder cards (How a case works) ---------- */
+.fcard { position: relative; min-height: 300px; border-radius: 22px; overflow: hidden; background: var(--fc-band); box-shadow: var(--shadow); isolation: isolate; outline: none; border: 1px solid rgba(255,255,255,.25); }
+.fcard::before { content: ''; position: absolute; top: -60%; left: 30%; width: 90%; height: 160%; background: linear-gradient(105deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.45) 50%, rgba(255,255,255,0) 70%); transform: translateX(-20%) rotate(8deg); transition: transform .9s var(--ease-out); z-index: 0; }
+.fc-obj { position: absolute; left: 50%; top: 14px; margin-left: -38px; width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; color: #fff; z-index: 1;
+  background: linear-gradient(160deg, rgba(255,255,255,.6), rgba(255,255,255,.1)); border: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(8px);
+  box-shadow: 0 18px 36px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.8), inset 0 -8px 16px rgba(0,0,0,.12);
+  transform: translateY(70px) scale(.7) rotate(0); opacity: .0; transition: transform .6s var(--ease-out), opacity .35s; }
+.fc-pocket { position: absolute; left: 0; right: 0; bottom: 0; top: 78px; z-index: 2; background: var(--fc-panel); color: var(--fc-ink); border-radius: 0 0 21px 21px; padding: 4px 22px 22px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .6s var(--ease-out); }
+.fc-pocket::before { content: ''; position: absolute; left: 0; top: -30px; width: 58%; height: 31px; background: var(--fc-panel); border-radius: 20px 18px 0 0; }
+.fc-pocket::after { content: ''; position: absolute; left: calc(58% - 1px); top: -16px; width: 17px; height: 17px; background: radial-gradient(circle at 100% 0, transparent 16px, var(--fc-panel) 16.5px); }
+.fc-num { position: relative; margin-top: -18px; font-family: var(--font-head); font-weight: 750; font-size: 46px; letter-spacing: -0.04em; line-height: 1; display: flex; justify-content: space-between; align-items: flex-start; }
+.fc-arrow { position: absolute; right: 0; top: 26px; opacity: .7; }
+.fc-text p { opacity: .7; }
+.fcard:hover .fc-obj, .fcard:focus-visible .fc-obj { transform: translateY(0) scale(1.1) rotate(-8deg); opacity: 1; }
+.fcard:hover .fc-pocket, .fcard:focus-visible .fc-pocket { transform: translateY(30px); }
+.fcard:hover::before, .fcard:focus-visible::before { transform: translateX(-70%) rotate(8deg); }
+.fcard:focus-visible { box-shadow: 0 0 0 3px var(--blue), var(--shadow); }
+.fc-0 { --fc-band: var(--g-indigo); --fc-panel: #1b1680; --fc-ink: #fff; }
+.fc-1 { --fc-band: var(--g-coral); --fc-panel: #f6f6f9; --fc-ink: var(--ink); }
+.fc-2 { --fc-band: var(--g-steel); --fc-panel: #111319; --fc-ink: #fff; }
+.fc-3 { --fc-band: var(--g-emerald); --fc-panel: #f6f6f9; --fc-ink: var(--ink); }
+@media (hover: none) { .fc-obj { opacity: 1; transform: translateY(-2px) scale(.8); } .fc-pocket { transform: translateY(34px); } }
+@media (max-width: 640px) { .fcard { min-height: 250px; } .fc-pocket { padding: 4px 14px 14px; } .fc-num { font-size: 34px; } .fc-obj { width: 58px; height: 58px; margin-left: -29px; } }
+
+/* ---------- case cards: gradient band + folder pocket ---------- */
+.case-card { position: relative; overflow: hidden; padding-top: 118px; border: 0; background: #f9f9fb; isolation: isolate; }
+.case-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 106px; background: var(--fc-band); z-index: -1;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 64% 100%, 60% 72%, 0 72%); transition: clip-path .6s var(--ease-out); }
+.case-card.lift:hover::before { clip-path: polygon(0 0, 100% 0, 100% 100%, 54% 100%, 50% 86%, 0 86%); }
+.case-card > .row:first-child { position: absolute; left: 22px; right: 22px; top: 20px; }
+.case-card > .row:first-child .tile { background: rgba(255,255,255,.28) !important; color: #fff; border: 1px solid rgba(255,255,255,.5); backdrop-filter: blur(6px); transition: transform .55s var(--ease-out); }
+.case-card > .row:first-child .status { color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.case-card > .row:first-child .status .dot { background: #fff !important; }
+.case-card.lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.case-card.lift:hover > .row:first-child .tile { transform: translateY(-2px) scale(1.18) rotate(-6deg); }
+.case-card.featured { background: #1b1680; color: #fff; box-shadow: 0 20px 44px rgba(43,31,176,.35); --cc-panel: #1b1680; }
+.case-card.fc-1:not(.featured) { --cc-panel: #f9f9fb; }
+.case-card.fc-2:not(.featured) { --cc-panel: #111319; background: #111319; color: #fff; }
+.case-card.fc-2:not(.featured) .tag { background: rgba(255,255,255,.12); color: #fff; }
+.case-card.fc-2:not(.featured) .case-num { color: rgba(255,255,255,.6); }
+.case-card.locked { padding-top: 22px; background: rgba(255,255,255,.55); }
+.case-card.locked::before, .case-card.locked::after { display: none; }
+.case-card.locked > .row:first-child { position: static; }
+.case-card.locked > .row:first-child .tile { background: var(--mist) !important; color: var(--muted); border: 0; }
+.case-card.locked > .row:first-child .status { color: var(--muted) !important; text-shadow: none; }
+
+/* ---------- law folders: gradient tab + lift ---------- */
+.folder { background: #fff !important; border: 1px solid rgba(15,16,22,.06); box-shadow: var(--shadow-sm); transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out); }
+.folder::before { background: var(--fc-band) !important; border: 0; height: 12px; top: -8px; }
+.folder.c0, .folder.c4 { --fc-band: var(--g-indigo); } .folder.c1, .folder.c5 { --fc-band: var(--g-coral); } .folder.c2 { --fc-band: var(--g-steel); } .folder.c3 { --fc-band: var(--g-emerald); }
+.folder:hover { transform: translateY(-5px) rotate(-.6deg); box-shadow: var(--shadow); }
+
+/* case player accents */
+.task { background: var(--blue-soft); color: #241a8f; }
+.sherlock { background: #f3f1ff; border-color: #dcd6ff; }
+.star.on { color: #f0a23c; }

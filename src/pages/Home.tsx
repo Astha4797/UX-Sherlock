@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Search, Flame, Lightbulb, Check, X, MousePointerClick, FlaskConical, Wrench, ArrowRight, ShieldCheck, BookOpen, Sparkles, Zap, Target, Timer, ChevronRight } from 'lucide-react'
+import { ArrowUpRight, Search, Flame, Lightbulb, Check, X, MousePointerClick, FlaskConical, Wrench, ArrowRight, ShieldCheck, BookOpen, Sparkles, Zap, Target, Timer, ChevronRight } from 'lucide-react'
 import { Phone } from '../components/Phone'
 import { Blobs, CaseIcon } from '../components/ui'
 import { Mascot, FlowLoop, MiniLoops, ORBIT } from '../components/HeroArt'
@@ -155,13 +155,15 @@ export default function Home() {
               { I: Search, c: 'violet', t: 'Name the culprit', d: 'Point at what’s broken. Pick the law.' },
               { I: FlaskConical, c: 'green', t: 'Fix and test', d: 'Change the design. Run an A/B test.' },
             ].map(({ I, c, t, d }, i) => (
-              <motion.div key={t} className="card card-pad lift" {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }}>
-                <div className="row" style={{ justifyContent: 'space-between', marginBottom: 18 }}>
-                  <span className={`tile ${c}`}><I size={21} /></span>
-                  <span className="mono muted small">0{i + 1}</span>
+              <motion.div key={t} className={`fcard fc-${i}`} data-tone={c} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }} tabIndex={0}>
+                <span className="fc-obj" aria-hidden><I size={30} strokeWidth={2} /></span>
+                <div className="fc-pocket">
+                  <span className="fc-num">0{i + 1}<ArrowUpRight size={18} className="fc-arrow" aria-hidden /></span>
+                  <div className="fc-text">
+                    <h3 className="h3" style={{ marginBottom: 6 }}>{t}</h3>
+                    <p className="small">{d}</p>
+                  </div>
                 </div>
-                <h3 className="h3" style={{ marginBottom: 6 }}>{t}</h3>
-                <p className="small muted">{d}</p>
               </motion.div>
             ))}
           </div>
@@ -184,7 +186,7 @@ export default function Home() {
               const featured = i === 0 && !p?.solved
               return (
                 <motion.div key={c.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }}>
-                  <Link to={`/cases/${c.slug}`} className={`card case-card lift ${featured ? 'featured' : ''}`}>
+                  <Link to={`/cases/${c.slug}`} className={`card case-card lift fc-${i % 4} ${featured ? 'featured' : ''}`}>
                     <div className="row" style={{ justifyContent: 'space-between' }}>
                       <span className={`tile sm ${featured ? '' : 'soft'}`} style={featured ? { background: 'rgba(255,255,255,0.25)' } : undefined}><CaseIcon icon={c.icon} size={18} /></span>
                       {p?.solved ? <span className="status green"><span className="dot green" />Solved</span> : p && p.step > 0 ? <span className="status amber"><span className="dot amber" />In progress</span> : <span className="status" style={{ color: featured ? '#fff' : 'var(--blue-deep)' }}><span className="dot" style={{ background: featured ? '#fff' : 'var(--blue)' }} />New</span>}
