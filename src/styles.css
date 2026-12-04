@@ -442,3 +442,7 @@ button.step-pill:not(:disabled):hover { background: rgba(255,255,255,0.7); borde
 .gate-card { background: #fff; border-radius: 22px; padding: 22px 18px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 8px; text-align: center; width: 100%; max-width: 240px; }
 
 @media (min-width: 781px) { .hero { padding-top: 16px; } .hero-case-label { margin-bottom: 8px; } }
+
+/* Header CTA hides while the home hero (which has its own CTA) is on screen */
+.nav .nav-cta { transition: opacity .25s ease, transform .25s ease; }
+.nav .nav-cta.nav-cta-hidden { opacity: 0; transform: translateY(-6px); pointer-events: none; }

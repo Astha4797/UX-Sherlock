@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Search, Home, FolderSearch, Zap, BookOpen, Award, Star } from 'lucide-react'
 import { useStore } from '../lib/store'
+import { CASES } from '../data/cases'
 
 export function Logo() {
   return (
@@ -14,9 +15,21 @@ export function Logo() {
 
 function Nav() {
   const [scrolled, setScrolled] = useState(false)
+  const [pastHero, setPastHero] = useState(false)
   const xp = useStore((s) => s.xp)
+  const cases = useStore((s) => s.cases)
+  const { pathname } = useLocation()
+  const onHome = pathname === '/'
+  // Next case to play: one already in progress, else the first unsolved one.
+  const order = CASES.map((c) => c.slug)
+  const inProgress = order.find((sl) => cases[sl] && !cases[sl].solved && (cases[sl].maxStep ?? cases[sl].step) > 0)
+  const nextSlug = inProgress ?? order.find((sl) => !cases[sl]?.solved) ?? order[0]
+  const ctaLabel = inProgress ? 'Continue case' : 'Start a case'
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8)
+    const on = () => {
+      setScrolled(window.scrollY > 8)
+      setPastHero(window.scrollY > window.innerHeight * 0.7)
+    }
     on()
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
@@ -36,7 +49,15 @@ function Nav() {
             <span className="tile amber" style={{ width: 22, height: 22, borderRadius: 7 }}><Star size={13} fill="#fff" /></span>
             {xp}
           </Link>
-          <Link to="/cases/checkout-ghost" className="btn btn-ink btn-sm nav-cta">Start a case</Link>
+          {/* On the home page the hero already has the main CTA, so the header one only appears once the hero scrolls away. */}
+          <Link
+            to={`/cases/${nextSlug}`}
+            className={`btn btn-ink btn-sm nav-cta ${onHome && !pastHero ? 'nav-cta-hidden' : ''}`}
+            aria-hidden={onHome && !pastHero}
+            tabIndex={onHome && !pastHero ? -1 : undefined}
+          >
+            {ctaLabel}
+          </Link>
         </div>
       </div>
     </header>
