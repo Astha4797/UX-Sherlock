@@ -580,3 +580,44 @@ button.step-pill:not(:disabled):hover { background: rgba(255,255,255,0.7); borde
   .flow-line { font-size: 17px; }
   .try-grid { grid-template-columns: 1fr; gap: 28px; }
 }
+
+/* ---------- Tiffinly (case 001) app skin ---------- */
+.tf { background: linear-gradient(180deg, #fff3ea 0%, #fff8f3 30%, #f7f5f2 100%); color: #1f1b17; }
+.tf-head { display: flex; align-items: center; gap: 10px; padding: 6px 14px 10px; }
+.tf-back { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(60,30,10,.08); flex: none; }
+.tf-head-mid { flex: 1; min-width: 0; }
+.tf-title { font-family: var(--font-head); font-weight: 750; font-size: 17px; letter-spacing: -0.02em; }
+.tf-addr { display: flex; align-items: center; gap: 3px; font-size: 11px; color: #8a7a6d; }
+.tf-logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #ff7a3d, #ff4d2e); color: #fff; font: 800 18px/32px var(--font-head); text-align: center; box-shadow: 0 4px 10px rgba(255,90,40,.3); flex: none; }
+.tf-body { padding: 0 12px 12px; gap: 10px; }
+.tf-card { background: #fff; border-radius: 18px; box-shadow: 0 1px 2px rgba(60,30,10,.04), 0 6px 18px rgba(60,30,10,.05); }
+.tf-order { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.tf-item { font-weight: 650; font-size: 13.5px; }
+.tf-meta { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #8a7a6d; margin-top: 2px; }
+.tf-price { font-weight: 750; font-size: 14px; }
+.tf-free { font-size: 10px; font-weight: 650; color: #15803d; }
+.tf-coupon { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: #eefaf1; border: 1px dashed #7fd19b; font-size: 11.5px; color: #2f5b3c; line-height: 1.3; }
+.tf-coupon b { color: #166534; font-size: 12.5px; }
+.tf-coupon-ico { width: 26px; height: 26px; border-radius: 8px; background: #22a35a; color: #fff; display: grid; place-items: center; flex: none; }
+.tf-pay-list { padding: 8px 6px 6px; }
+.tf-section { font-size: 12px; font-weight: 700; color: #6b5d52; padding: 2px 8px 6px; }
+.tf-opt { display: flex; align-items: center; gap: 10px; width: 100%; border: 1.5px solid transparent; background: none; padding: 6px 8px; border-radius: 14px; text-align: left; font-size: 13.5px; color: inherit; }
+.tf-opt + .tf-opt { margin-top: 1px; }
+.tf-opt.on { border-color: #ff6a35; background: #fff4ee; }
+.tf-opt-art { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; flex: none; }
+.tf-opt-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tf-opt-label { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.tf-opt-sub { font-size: 11px; color: #8a7a6d; }
+.tf-badge { font-size: 9.5px; font-weight: 700; color: #15803d; background: #dcf5e4; padding: 2px 6px; border-radius: 6px; }
+.tf-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #cfc6bf; flex: none; display: grid; place-items: center; }
+.tf-opt.on .tf-radio { border-color: #ff5a1f; }
+.tf-opt.on .tf-radio::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #ff5a1f; }
+.tf-more { display: flex; align-items: center; gap: 6px; width: 100%; border: 0; background: #fff4ee; color: #e2541c; font-weight: 650; font-size: 13px; padding: 9px 10px; border-radius: 12px; margin-top: 4px; }
+.tf-timer { background: linear-gradient(90deg, #e11d48, #ff4d2e); color: #fff; border-radius: 12px; padding: 8px 12px; font-size: 12.5px; font-weight: 700; display: flex; gap: 6px; align-items: center; }
+.tf-paybar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 12px 14px; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); box-shadow: 0 -6px 20px rgba(60,30,10,.08); border-radius: 20px 20px 0 0; }
+.tf-total { display: flex; flex-direction: column; line-height: 1.1; }
+.tf-total b { font-size: 16px; }
+.tf-total span { font-size: 10.5px; color: #8a7a6d; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.tf-paybtn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 14px; padding: 13px; font-weight: 750; font-size: 15px; color: #fff; background: linear-gradient(90deg, #ff8a3d, #ff4d2e); box-shadow: 0 6px 16px rgba(255,77,46,.35); }
+.tf-paybtn:disabled { background: linear-gradient(90deg, #ffc9a8, #ffb3a1); box-shadow: none; }
+.tf-paybar.big .tf-paybtn { padding: 19px; font-size: 17px; }

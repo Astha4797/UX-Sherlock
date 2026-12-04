@@ -80,8 +80,8 @@ export const CASES: CaseDef[] = [
     explain: 'Ten options, none picked, all equally loud. Every extra choice adds thinking time, so people stall and leave.',
     evidence: {
       heat: [
-        { x: 30, y: 52, s: 120, w: 0.5 }, { x: 40, y: 60, s: 110, w: 0.55 }, { x: 35, y: 68, s: 120, w: 0.65 }, { x: 45, y: 76, s: 120, w: 0.7 },
-        { x: 50, y: 84, s: 110, w: 0.5 }, { x: 72, y: 70, s: 140, w: 0.8 }, { x: 70, y: 58, s: 100, w: 0.4 }, { x: 50, y: 95, s: 70, w: 0.15 },
+        { x: 30, y: 46, s: 120, w: 0.5 }, { x: 40, y: 54, s: 110, w: 0.55 }, { x: 35, y: 62, s: 120, w: 0.65 }, { x: 45, y: 70, s: 120, w: 0.7 },
+        { x: 50, y: 78, s: 110, w: 0.5 }, { x: 72, y: 64, s: 140, w: 0.8 }, { x: 70, y: 52, s: 100, w: 0.4 }, { x: 60, y: 94, s: 70, w: 0.15 },
       ],
       heatSummary: 'Taps are spread all over the payment list, plus lots of scrolling up and down. Very few reach Pay.',
       funnel: [
@@ -100,7 +100,7 @@ export const CASES: CaseDef[] = [
     fixes: [
       { id: 'top3', label: 'Show the top 3 options, hide the rest under “More ways to pay”', delta: 16, why: 'Fewer choices up front means a faster decision.' },
       { id: 'default-upi', label: 'Pick UPI by default (the most used option)', delta: 11, why: 'A smart default removes the choice for most people.' },
-      { id: 'icons', label: 'Add an icon next to every option', delta: 2, why: 'Icons help a little with scanning, but there are still 10 choices.' },
+      { id: 'icons', label: 'Add a short description under every option', delta: 2, why: 'Descriptions help a little, but people still have to read 10 choices.' },
       { id: 'bigger-pay', label: 'Make the Pay button bigger', delta: 0, why: 'People were not missing the button. They were stuck choosing before it.' },
       { id: 'timer', label: 'Add a “Hurry! Offer ends in 3 min” banner', delta: -5, why: 'Fake urgency adds pressure and distrust, and the choice is still hard.' },
     ],
