@@ -63,10 +63,9 @@ export function CountUp({ to, decimals = 0, duration = 1.2, suffix = '' }: { to:
 
 /* ---------- Confetti ---------- */
 export function celebrate() {
+  // Restrained win moment: a short, small burst in the accent colours only.
   if (getState().reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  const colors = ['#3d7bff', '#1faf68', '#f5b42a', '#ef4f4c', '#8c7bff']
-  confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 }, colors, disableForReducedMotion: true })
-  window.setTimeout(() => confetti({ particleCount: 50, spread: 110, origin: { y: 0.5 }, colors, disableForReducedMotion: true }), 250)
+  confetti({ particleCount: 36, spread: 55, startVelocity: 28, gravity: 1.2, ticks: 120, scalar: 0.8, shapes: ['square'], origin: { y: 0.55 }, colors: ['#111113', '#2f5bea', '#1e9e5a'], disableForReducedMotion: true })
 }
 
 /* ---------- Toast ---------- */

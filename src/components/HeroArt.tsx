@@ -14,13 +14,13 @@ export function Mascot({ size = 200 }: { size?: number }) {
       <svg viewBox="0 0 240 300" width="100%" height="100%">
         <defs>
           <pattern id="m-check" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
-            <rect width="12" height="12" fill="#e9a23b" />
-            <rect width="12" height="4" fill="#c2512e" opacity="0.55" />
-            <rect width="4" height="12" fill="#c2512e" opacity="0.55" />
+            <rect width="12" height="12" fill="#b8873c" />
+            <rect width="12" height="4" fill="#5e3424" opacity="0.55" />
+            <rect width="4" height="12" fill="#5e3424" opacity="0.55" />
           </pattern>
           <linearGradient id="m-coat" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#e2b57a" />
-            <stop offset="1" stopColor="#c8925a" />
+            <stop offset="0" stopColor="#c8a679" />
+            <stop offset="1" stopColor="#a07a52" />
           </linearGradient>
           <radialGradient id="m-skin" cx="0.45" cy="0.4" r="0.7">
             <stop offset="0" stopColor="#ffdcbf" />
@@ -34,8 +34,8 @@ export function Mascot({ size = 200 }: { size?: number }) {
         <ellipse className="m-shadow" cx="120" cy="288" rx="66" ry="8" fill="#14161c" opacity="0.1" />
         <g className="m-bob">
           {/* legs + shoes */}
-          <rect x="90" y="236" width="22" height="40" rx="8" fill="#3b3446" />
-          <rect x="128" y="236" width="22" height="40" rx="8" fill="#3b3446" />
+          <rect x="90" y="236" width="22" height="40" rx="8" fill="#262832" />
+          <rect x="128" y="236" width="22" height="40" rx="8" fill="#262832" />
           <ellipse cx="98" cy="278" rx="22" ry="10" fill="#6b3a24" />
           <ellipse cx="144" cy="278" rx="22" ry="10" fill="#6b3a24" />
           <ellipse cx="92" cy="274" rx="8" ry="3" fill="#fff" opacity="0.18" />
@@ -43,24 +43,24 @@ export function Mascot({ size = 200 }: { size?: number }) {
           {/* coat */}
           <path d="M78 166h84c10 0 16 8 18 18l10 64c1 8-4 14-12 14H62c-8 0-13-6-12-14l10-64c2-10 8-18 18-18z" fill="url(#m-coat)" />
           {/* vest + shirt + tie */}
-          <path d="M100 168h40l-6 66h-28z" fill="#8e2f3c" />
+          <path d="M100 168h40l-6 66h-28z" fill="#5e1f2a" />
           <path d="M108 168h24l-12 18z" fill="#fff8ee" />
-          <path d="M117 178h6l3 26-6 8-6-8z" fill="#2c3550" />
-          <circle cx="120" cy="214" r="2.6" fill="#e9a23b" />
-          <circle cx="120" cy="226" r="2.6" fill="#e9a23b" />
-          <path d="M120 220c6 6 12 6 16 2" stroke="#e9a23b" strokeWidth="1.6" fill="none" />
+          <path d="M117 178h6l3 26-6 8-6-8z" fill="#1c2233" />
+          <circle cx="120" cy="214" r="2.6" fill="#b8873c" />
+          <circle cx="120" cy="226" r="2.6" fill="#b8873c" />
+          <path d="M120 220c6 6 12 6 16 2" stroke="#b8873c" strokeWidth="1.6" fill="none" />
           {/* lapels */}
-          <path d="M100 166l-16 6 10 28 14-22z" fill="#b97f48" />
-          <path d="M140 166l16 6-10 28-14-22z" fill="#b97f48" />
+          <path d="M100 166l-16 6 10 28 14-22z" fill="#8f6a44" />
+          <path d="M140 166l16 6-10 28-14-22z" fill="#8f6a44" />
           <path d="M66 236h108" stroke="#b07a45" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
           <circle cx="92" cy="214" r="3.4" fill="#7a4a2a" />
           <circle cx="148" cy="214" r="3.4" fill="#7a4a2a" />
           {/* notebook arm (right) */}
-          <path d="M162 176c12 6 18 22 16 42" stroke="#d2a066" strokeWidth="20" strokeLinecap="round" fill="none" />
+          <path d="M162 176c12 6 18 22 16 42" stroke="#b28d62" strokeWidth="20" strokeLinecap="round" fill="none" />
           <g transform="rotate(-10 158 206)">
-            <rect x="140" y="186" width="34" height="42" rx="4" fill="#6b2433" />
-            <rect x="143" y="189" width="28" height="36" rx="2" fill="#8e2f3c" />
-            <path d="M142 192v30" stroke="#e9a23b" strokeWidth="3" strokeDasharray="3 3" />
+            <rect x="140" y="186" width="34" height="42" rx="4" fill="#3f1520" />
+            <rect x="143" y="189" width="28" height="36" rx="2" fill="#5e1f2a" />
+            <path d="M142 192v30" stroke="#b8873c" strokeWidth="3" strokeDasharray="3 3" />
           </g>
           <circle cx="172" cy="222" r="10" fill="url(#m-skin)" />
           {/* head */}
@@ -71,10 +71,10 @@ export function Mascot({ size = 200 }: { size?: number }) {
           <path d="M64 104c4-22 26-36 56-36s52 14 56 36c-10-6-22-8-32-6 4 6 2 10-4 12-6-8-22-12-40-8-14 3-26 3-36 2z" fill="#4a2c1d" />
           {/* deerstalker cap */}
           <path d="M58 98c0-38 28-62 62-62s62 24 62 62c-40-10-84-10-124 0z" fill="url(#m-check)" />
-          <path d="M58 98c40-10 84-10 124 0l-2 8c-38-8-82-8-120 0z" fill="#a8452a" opacity="0.85" />
+          <path d="M58 98c40-10 84-10 124 0l-2 8c-38-8-82-8-120 0z" fill="#5e3424" opacity="0.85" />
           <path d="M84 102c10-10 62-10 72 0 4 6-2 12-36 12s-40-6-36-12z" fill="url(#m-check)" />
-          <path d="M84 102c10-10 62-10 72 0" stroke="#a8452a" strokeWidth="2" fill="none" opacity="0.6" />
-          <path d="M110 38c-8-12 4-18 10-8 6-10 18-4 10 8" stroke="#a8452a" strokeWidth="5" strokeLinecap="round" fill="none" />
+          <path d="M84 102c10-10 62-10 72 0" stroke="#5e3424" strokeWidth="2" fill="none" opacity="0.6" />
+          <path d="M110 38c-8-12 4-18 10-8 6-10 18-4 10 8" stroke="#5e3424" strokeWidth="5" strokeLinecap="round" fill="none" />
           {/* face */}
           <path d="M88 104c6-4 14-4 20 0M132 104c6-4 14-4 20 0" stroke="#4a2c1d" strokeWidth="4" strokeLinecap="round" fill="none" />
           <g className="m-blink">
@@ -90,14 +90,14 @@ export function Mascot({ size = 200 }: { size?: number }) {
             </g>
           </g>
           <ellipse cx="120" cy="140" rx="6" ry="4.5" fill="#f0a27c" />
-          <ellipse cx="82" cy="146" rx="9" ry="5.5" fill="#ff8f8f" opacity="0.45" />
-          <ellipse cx="158" cy="146" rx="9" ry="5.5" fill="#ff8f8f" opacity="0.45" />
+          <ellipse cx="82" cy="146" rx="9" ry="5.5" fill="#e59a86" opacity="0.28" />
+          <ellipse cx="158" cy="146" rx="9" ry="5.5" fill="#e59a86" opacity="0.28" />
           <path d="M108 152c7 7 17 7 24 0" stroke="#7a3a22" strokeWidth="4" strokeLinecap="round" fill="none" />
           {/* magnifier arm (left) */}
           <g className="m-lens-arm">
-            <path d="M78 178c-16 6-26 20-30 34" stroke="#d2a066" strokeWidth="20" strokeLinecap="round" fill="none" />
+            <path d="M78 178c-16 6-26 20-30 34" stroke="#b28d62" strokeWidth="20" strokeLinecap="round" fill="none" />
             <rect x="40" y="150" width="9" height="48" rx="4.5" fill="#6b3a24" transform="rotate(-14 44 174)" />
-            <circle cx="40" cy="122" r="26" fill="url(#m-glass)" stroke="#c8952e" strokeWidth="7" />
+            <circle cx="40" cy="122" r="26" fill="url(#m-glass)" stroke="#9c7a3c" strokeWidth="7" />
             <circle cx="40" cy="122" r="26" fill="none" stroke="#8a5f12" strokeWidth="1.5" opacity="0.5" />
             <path className="m-glint" d="M26 112a16 16 0 0 1 12-10" stroke="#fff" strokeWidth="4" strokeLinecap="round" fill="none" />
             <circle cx="48" cy="208" r="11" fill="url(#m-skin)" />

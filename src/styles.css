@@ -621,3 +621,94 @@ button.step-pill:not(:disabled):hover { background: rgba(255,255,255,0.7); borde
 .tf-paybtn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 14px; padding: 13px; font-weight: 750; font-size: 15px; color: #fff; background: linear-gradient(90deg, #ff8a3d, #ff4d2e); box-shadow: 0 6px 16px rgba(255,77,46,.35); }
 .tf-paybtn:disabled { background: linear-gradient(90deg, #ffc9a8, #ffb3a1); box-shadow: none; }
 .tf-paybar.big .tf-paybtn { padding: 19px; font-size: 17px; }
+/* ---------- test result: fix score ---------- */
+.score-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.score-num { font-family: var(--font-head); font-weight: 750; font-size: 56px; letter-spacing: -0.04em; line-height: 1; margin-top: 6px; }
+.score-num span { font-size: 22px; color: var(--muted); font-weight: 600; margin-left: 2px; }
+.score-verdict { font-weight: 650; margin-top: 4px; }
+.score-lift { text-align: right; }
+.lift-num { font-family: var(--font-head); font-weight: 750; font-size: 34px; letter-spacing: -0.03em; color: var(--ink-2); }
+.lift-num.up { color: var(--green-ink, #12804b); }
+.score-track { height: 8px; border-radius: 999px; background: var(--mist); overflow: hidden; }
+.score-fill { height: 100%; background: var(--ink); border-radius: 999px; }
+.ab-plot { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; height: 210px; padding: 0 12px; border-bottom: 1px solid var(--line); }
+.ab-plot .ab-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 8px; position: relative; z-index: 1; }
+.ab-bar2 { width: 100%; max-width: 110px; border-radius: 8px 8px 0 0; }
+.ab-bar2.old { background: #cfd3db; }
+.ab-bar2.win { background: var(--green); }
+.ab-bar2.meh { background: var(--amber); }
+.ab-best { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--ink); opacity: 0.7; z-index: 2; pointer-events: none; }
+.ab-best span { position: absolute; left: 0; top: -22px; font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; background: var(--white); padding: 0 4px; }
+.ab-labels { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 0 12px; text-align: center; font-size: 13px; color: var(--muted); margin-top: -6px; }
+
+
+/* =====================================================================
+   Mature skin (Dec 2026). Theme only: same layout and content.
+   Deeper, richer tones; restrained gradients; crisper surfaces;
+   calmer motion.
+   ===================================================================== */
+:root {
+  --blue: #2c46b8; --blue-deep: #1f3592; --blue-soft: #e9ecf7;
+  --green: #17794a; --green-soft: #e6f1ea;
+  --amber: #b07a1a; --amber-ink: #6e4c0e; --amber-soft: #f6efe0;
+  --red: #a8322d; --red-soft: #f6e7e5;
+  --violet: #4b3f8f; --violet-ink: #3a2f78; --violet-soft: #eeecf5;
+  --ink: #121214; --ink-2: #34353b; --muted: #66676f; --line: #e2ded7; --mist: #f2f0ec;
+  --sky: #c9cfdd; --butter: #e6dcc6; --peach: #e2cbb8; --pink: #d9c3c8; --lilac: #d3cfe2;
+  --shadow-sm: 0 1px 2px rgba(18,18,20,0.06);
+  --shadow: 0 1px 2px rgba(18,18,20,0.05), 0 8px 24px rgba(18,18,20,0.06);
+  --shadow-lg: 0 2px 6px rgba(18,18,20,0.06), 0 20px 48px rgba(18,18,20,0.12);
+  --r-sm: 8px; --r: 12px; --r-lg: 16px; --r-xl: 22px;
+}
+body { background: var(--mist); }
+::selection { background: #d6dcf3; }
+.blob { opacity: 0.32; filter: blur(90px); }
+.blob.pink, .blob.lilac { opacity: 0.22; }
+.nav.scrolled { background: rgba(242,240,236,0.85); }
+
+/* type: calmer weights, less shouty tracking */
+.h-hero { font-weight: 700; letter-spacing: -0.04em; }
+.h1 { font-weight: 680; letter-spacing: -0.035em; }
+.h2, .h3 { font-weight: 660; }
+.eyebrow { color: #7a7469; }
+
+/* buttons: solid, no glow */
+.btn-primary { --bg: var(--blue); background: var(--blue); box-shadow: 0 1px 2px rgba(18,18,20,.12), inset 0 1px 0 rgba(255,255,255,.12); }
+.btn-primary:hover:not(:disabled) { background: var(--blue-deep); box-shadow: 0 2px 6px rgba(18,18,20,.16); transform: none; }
+.btn-ink { box-shadow: 0 1px 2px rgba(18,18,20,.2); }
+.btn-ink:hover:not(:disabled) { transform: none; box-shadow: 0 2px 6px rgba(18,18,20,.24); background: #24252b; }
+.btn-lg { border-radius: 12px; }
+.btn-sm { border-radius: 9px; }
+
+/* surfaces */
+.card { border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.lift:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.pill { border-color: var(--line); }
+
+/* icon tiles: deep solid colour, no coloured glow */
+.tile { border-radius: 11px; }
+.tile.sm { border-radius: 9px; }
+.tile.blue, .tile.green, .tile.amber, .tile.red, .tile.violet { box-shadow: inset 0 1px 0 rgba(255,255,255,.14); }
+.logo .tile { background: var(--ink); }
+.float-tile { border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(18,18,20,.07); }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); } 50% { transform: translateY(-4px) rotate(var(--rot, 0deg)); } }
+@keyframes m-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.float-tile, .m-bob, .m-shadow { animation-duration: 8s !important; }
+
+/* featured case + folders: restrained */
+.case-card.featured { background: linear-gradient(140deg, #18203c 0%, #2c46b8 100%); box-shadow: 0 12px 28px rgba(24,32,60,.22); }
+.folder.c0 { background: #ecebf3; } .folder.c1 { background: #f3ece4; } .folder.c2 { background: #e8ebf3; }
+.folder.c3 { background: #e6efe9; } .folder.c4 { background: #f2eee2; } .folder.c5 { background: #f1e8e8; }
+
+/* case player blocks */
+.mystery { color: #7e211d; }
+.task { color: #1b2b6e; }
+.sherlock { border-color: #dcd8ea; }
+.star.on { color: var(--amber); }
+.hint-btn { border-color: #e6d6ae; }
+.report-hero { background: linear-gradient(140deg, #f2f0ec, #e9ecf7); border-bottom: 1px solid var(--line); }
+.score-fill { background: var(--blue); }
+
+/* Tiffinly stays its own brand, just a touch deeper */
+.tf-paybtn { background: linear-gradient(90deg, #f0702f, #d9431f); box-shadow: 0 4px 12px rgba(217,67,31,.25); }
+.tf-logo { background: linear-gradient(135deg, #f0702f, #d9431f); }

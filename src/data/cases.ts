@@ -413,6 +413,26 @@ export function simulate(c: CaseDef, fixIds: string[]) {
   return { before, after, improvement: Math.round(improvement * 10) / 10, pass, confidence, why: best?.why ?? '' }
 }
 
+/** The best result any allowed fix combo (max 2 fixes) can reach, and how close a given result gets to it. */
+export function bestPossible(c: CaseDef) {
+  const top = c.fixes.filter((f) => f.delta > 0).sort((a, b) => b.delta - a.delta).slice(0, 2)
+  const gain = top.reduce((g, f, i) => g + f.delta * (i === 0 ? 1 : 0.6), 0)
+  const after = c.lowerIsBetter ? Math.round((c.base - gain) * 10) / 10 : Math.round(c.base + gain)
+  return { after, gain: Math.abs(after - c.base), fixIds: top.map((f) => f.id) }
+}
+
+export function fixScore(c: CaseDef, improvement: number) {
+  const best = bestPossible(c)
+  if (best.gain <= 0) return 0
+  return Math.max(0, Math.min(100, Math.round((improvement / best.gain) * 100)))
+}
+
+/** Relative lift, e.g. 49% -> 64% is +31%. */
+export function relativeLift(before: number, after: number) {
+  if (!before) return 0
+  return Math.round(((after - before) / before) * 100)
+}
+
 export function isRankUnlocked(rank: number, solved: Set<string>, roundBest: number) {
   if (rank === 1) return true
   if (rank === 2) return CASES.filter((c) => c.rank === 1 && solved.has(c.slug)).length >= 2 || roundBest >= 4
