@@ -464,17 +464,17 @@ button.step-pill:not(:disabled):hover { background: rgba(255,255,255,0.7); borde
 .hero2-right { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
 @media (prefers-reduced-motion: no-preference) {
   .m-bob { animation: m-bob 3.2s ease-in-out infinite; }
-  .m-shadow { animation: m-shadow 3.2s ease-in-out infinite; transform-origin: 104px 218px; }
-  .m-blink { animation: m-blink 4.6s infinite; transform-origin: 104px 114px; }
+  .m-shadow { animation: m-shadow 3.2s ease-in-out infinite; transform-origin: 120px 288px; }
+  .m-blink { animation: m-blink 4.6s infinite; transform-origin: 120px 124px; }
   .m-look { animation: m-look 6s ease-in-out infinite; }
-  .m-lens-arm { animation: m-lens 3.2s ease-in-out infinite; transform-origin: 168px 146px; }
+  .m-lens-arm { animation: m-lens 3.2s ease-in-out infinite; transform-origin: 78px 178px; }
   .m-glint { animation: m-glint 3.2s ease-in-out infinite; }
 }
 @keyframes m-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes m-shadow { 0%,100% { transform: scaleX(1); opacity: .08; } 50% { transform: scaleX(.85); opacity: .05; } }
 @keyframes m-blink { 0%,46%,50%,100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
 @keyframes m-look { 0%,20% { transform: translateX(0); } 30%,55% { transform: translateX(5px) translateY(-2px); } 65%,90% { transform: translateX(-4px); } 100% { transform: translateX(0); } }
-@keyframes m-lens { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-8deg); } }
+@keyframes m-lens { 0%,100% { transform: rotate(0); } 50% { transform: rotate(6deg); } }
 @keyframes m-glint { 0%,60%,100% { opacity: .9; } 80% { opacity: .2; } }
 
 .flow-card { padding: 16px; border-radius: var(--r-lg); display: flex; flex-direction: column; gap: 14px; }
@@ -571,7 +571,7 @@ button.step-pill:not(:disabled):hover { background: rgba(255,255,255,0.7); borde
 @media (max-width: 780px) {
   .hero2 { gap: 24px; }
   .mascot .m-bob { }
-  .mascot-wrap .mascot { width: 150px !important; height: 158px !important; }
+  .mascot-wrap .mascot { width: 132px !important; height: 165px !important; }
   .orbit { display: none; }
   .hero2-right { grid-template-columns: 1fr; }
   .mini-loops { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }

@@ -6,57 +6,101 @@ import { useStore } from '../lib/store'
 /* ------------------------------------------------------------------ */
 /* Mascot: our own detective character (a round blue "Clue")          */
 /* ------------------------------------------------------------------ */
-export function Mascot({ size = 220 }: { size?: number }) {
+export function Mascot({ size = 200 }: { size?: number }) {
+  // Original chibi boy detective. Warm tan, mustard, rust and burgundy so he
+  // stands out against the Daylight blues.
   return (
-    <div className="mascot" style={{ width: size, height: size * 1.05 }} aria-hidden>
-      <svg viewBox="0 0 220 230" width="100%" height="100%">
+    <div className="mascot" style={{ width: size, height: size * 1.25 }} aria-hidden>
+      <svg viewBox="0 0 240 300" width="100%" height="100%">
         <defs>
-          <linearGradient id="m-body" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#5b91ff" />
-            <stop offset="1" stopColor="#3d7bff" />
+          <pattern id="m-check" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+            <rect width="12" height="12" fill="#e9a23b" />
+            <rect width="12" height="4" fill="#c2512e" opacity="0.55" />
+            <rect width="4" height="12" fill="#c2512e" opacity="0.55" />
+          </pattern>
+          <linearGradient id="m-coat" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#e2b57a" />
+            <stop offset="1" stopColor="#c8925a" />
           </linearGradient>
-          <linearGradient id="m-lens" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
-            <stop offset="1" stopColor="#d6e6ff" stopOpacity="0.85" />
-          </linearGradient>
+          <radialGradient id="m-skin" cx="0.45" cy="0.4" r="0.7">
+            <stop offset="0" stopColor="#ffdcbf" />
+            <stop offset="1" stopColor="#f2b48c" />
+          </radialGradient>
+          <radialGradient id="m-glass" cx="0.35" cy="0.3" r="0.8">
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset="1" stopColor="#d8e7ff" stopOpacity="0.8" />
+          </radialGradient>
         </defs>
-        {/* shadow */}
-        <ellipse className="m-shadow" cx="104" cy="218" rx="58" ry="7" fill="#14161c" opacity="0.08" />
+        <ellipse className="m-shadow" cx="120" cy="288" rx="66" ry="8" fill="#14161c" opacity="0.1" />
         <g className="m-bob">
-          {/* feet */}
-          <rect x="70" y="190" width="26" height="20" rx="10" fill="#2a63e6" />
-          <rect x="112" y="190" width="26" height="20" rx="10" fill="#2a63e6" />
-          {/* body */}
-          <path d="M104 52c44 0 70 32 70 78 0 44-26 70-70 70s-70-26-70-70c0-46 26-78 70-78z" fill="url(#m-body)" />
-          <ellipse cx="104" cy="160" rx="38" ry="28" fill="#ffffff" opacity="0.16" />
-          {/* cap */}
-          <path d="M54 88c2-32 24-48 52-48s48 16 50 46c-32-9-70-9-102 2z" fill="#f5b42a" />
-          <path d="M54 88c32-11 70-11 102-2l-1 9c-32-8-68-8-100 2z" fill="#d99712" />
-          <path d="M60 90c-16-1-32 4-38 11 12 5 34 2 46-5z" fill="#d99712" />
-          <path d="M80 52c10-6 30-8 44-2" stroke="#ffd86b" strokeWidth="4" strokeLinecap="round" fill="none" opacity="0.8" />
-          {/* eyes */}
+          {/* legs + shoes */}
+          <rect x="90" y="236" width="22" height="40" rx="8" fill="#3b3446" />
+          <rect x="128" y="236" width="22" height="40" rx="8" fill="#3b3446" />
+          <ellipse cx="98" cy="278" rx="22" ry="10" fill="#6b3a24" />
+          <ellipse cx="144" cy="278" rx="22" ry="10" fill="#6b3a24" />
+          <ellipse cx="92" cy="274" rx="8" ry="3" fill="#fff" opacity="0.18" />
+          <ellipse cx="138" cy="274" rx="8" ry="3" fill="#fff" opacity="0.18" />
+          {/* coat */}
+          <path d="M78 166h84c10 0 16 8 18 18l10 64c1 8-4 14-12 14H62c-8 0-13-6-12-14l10-64c2-10 8-18 18-18z" fill="url(#m-coat)" />
+          {/* vest + shirt + tie */}
+          <path d="M100 168h40l-6 66h-28z" fill="#8e2f3c" />
+          <path d="M108 168h24l-12 18z" fill="#fff8ee" />
+          <path d="M117 178h6l3 26-6 8-6-8z" fill="#2c3550" />
+          <circle cx="120" cy="214" r="2.6" fill="#e9a23b" />
+          <circle cx="120" cy="226" r="2.6" fill="#e9a23b" />
+          <path d="M120 220c6 6 12 6 16 2" stroke="#e9a23b" strokeWidth="1.6" fill="none" />
+          {/* lapels */}
+          <path d="M100 166l-16 6 10 28 14-22z" fill="#b97f48" />
+          <path d="M140 166l16 6-10 28-14-22z" fill="#b97f48" />
+          <path d="M66 236h108" stroke="#b07a45" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
+          <circle cx="92" cy="214" r="3.4" fill="#7a4a2a" />
+          <circle cx="148" cy="214" r="3.4" fill="#7a4a2a" />
+          {/* notebook arm (right) */}
+          <path d="M162 176c12 6 18 22 16 42" stroke="#d2a066" strokeWidth="20" strokeLinecap="round" fill="none" />
+          <g transform="rotate(-10 158 206)">
+            <rect x="140" y="186" width="34" height="42" rx="4" fill="#6b2433" />
+            <rect x="143" y="189" width="28" height="36" rx="2" fill="#8e2f3c" />
+            <path d="M142 192v30" stroke="#e9a23b" strokeWidth="3" strokeDasharray="3 3" />
+          </g>
+          <circle cx="172" cy="222" r="10" fill="url(#m-skin)" />
+          {/* head */}
+          <circle cx="62" cy="116" r="13" fill="url(#m-skin)" />
+          <circle cx="178" cy="116" r="13" fill="url(#m-skin)" />
+          <circle cx="120" cy="112" r="58" fill="url(#m-skin)" />
+          {/* hair */}
+          <path d="M64 104c4-22 26-36 56-36s52 14 56 36c-10-6-22-8-32-6 4 6 2 10-4 12-6-8-22-12-40-8-14 3-26 3-36 2z" fill="#4a2c1d" />
+          {/* deerstalker cap */}
+          <path d="M58 98c0-38 28-62 62-62s62 24 62 62c-40-10-84-10-124 0z" fill="url(#m-check)" />
+          <path d="M58 98c40-10 84-10 124 0l-2 8c-38-8-82-8-120 0z" fill="#a8452a" opacity="0.85" />
+          <path d="M84 102c10-10 62-10 72 0 4 6-2 12-36 12s-40-6-36-12z" fill="url(#m-check)" />
+          <path d="M84 102c10-10 62-10 72 0" stroke="#a8452a" strokeWidth="2" fill="none" opacity="0.6" />
+          <path d="M110 38c-8-12 4-18 10-8 6-10 18-4 10 8" stroke="#a8452a" strokeWidth="5" strokeLinecap="round" fill="none" />
+          {/* face */}
+          <path d="M88 104c6-4 14-4 20 0M132 104c6-4 14-4 20 0" stroke="#4a2c1d" strokeWidth="4" strokeLinecap="round" fill="none" />
           <g className="m-blink">
-            <ellipse cx="84" cy="114" rx="15" ry="17" fill="#fff" />
-            <ellipse cx="124" cy="114" rx="15" ry="17" fill="#fff" />
+            <ellipse cx="98" cy="124" rx="12" ry="14" fill="#fff" />
+            <ellipse cx="142" cy="124" rx="12" ry="14" fill="#fff" />
             <g className="m-look">
-              <circle cx="87" cy="117" r="7" fill="#14161c" />
-              <circle cx="127" cy="117" r="7" fill="#14161c" />
-              <circle cx="89.5" cy="114" r="2.2" fill="#fff" />
-              <circle cx="129.5" cy="114" r="2.2" fill="#fff" />
+              <circle cx="100" cy="126" r="8.5" fill="#7a4a2a" />
+              <circle cx="144" cy="126" r="8.5" fill="#7a4a2a" />
+              <circle cx="100" cy="126" r="4.5" fill="#1f140e" />
+              <circle cx="144" cy="126" r="4.5" fill="#1f140e" />
+              <circle cx="103" cy="122" r="2.6" fill="#fff" />
+              <circle cx="147" cy="122" r="2.6" fill="#fff" />
             </g>
           </g>
-          {/* cheeks + smile */}
-          <ellipse cx="68" cy="138" rx="8" ry="5" fill="#ff7ea6" opacity="0.55" />
-          <ellipse cx="140" cy="138" rx="8" ry="5" fill="#ff7ea6" opacity="0.55" />
-          <path d="M94 142c6 6 14 6 20 0" stroke="#14161c" strokeWidth="4" strokeLinecap="round" fill="none" />
-          {/* left arm */}
-          <path d="M38 140c-12 4-16 16-10 24" stroke="#2a63e6" strokeWidth="12" strokeLinecap="round" fill="none" />
-          {/* right arm + magnifier */}
+          <ellipse cx="120" cy="140" rx="6" ry="4.5" fill="#f0a27c" />
+          <ellipse cx="82" cy="146" rx="9" ry="5.5" fill="#ff8f8f" opacity="0.45" />
+          <ellipse cx="158" cy="146" rx="9" ry="5.5" fill="#ff8f8f" opacity="0.45" />
+          <path d="M108 152c7 7 17 7 24 0" stroke="#7a3a22" strokeWidth="4" strokeLinecap="round" fill="none" />
+          {/* magnifier arm (left) */}
           <g className="m-lens-arm">
-            <path d="M168 146c12-4 20-14 22-26" stroke="#2a63e6" strokeWidth="12" strokeLinecap="round" fill="none" />
-            <rect x="183" y="96" width="9" height="28" rx="4.5" fill="#14161c" transform="rotate(20 187 110)" />
-            <circle cx="180" cy="80" r="24" fill="url(#m-lens)" stroke="#14161c" strokeWidth="7" />
-            <path className="m-glint" d="M168 72a14 14 0 0 1 10-8" stroke="#fff" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <path d="M78 178c-16 6-26 20-30 34" stroke="#d2a066" strokeWidth="20" strokeLinecap="round" fill="none" />
+            <rect x="40" y="150" width="9" height="48" rx="4.5" fill="#6b3a24" transform="rotate(-14 44 174)" />
+            <circle cx="40" cy="122" r="26" fill="url(#m-glass)" stroke="#c8952e" strokeWidth="7" />
+            <circle cx="40" cy="122" r="26" fill="none" stroke="#8a5f12" strokeWidth="1.5" opacity="0.5" />
+            <path className="m-glint" d="M26 112a16 16 0 0 1 12-10" stroke="#fff" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <circle cx="48" cy="208" r="11" fill="url(#m-skin)" />
           </g>
         </g>
       </svg>
