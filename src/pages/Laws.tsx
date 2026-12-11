@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Search, FolderSearch } from 'lucide-react'
 import { LAWS } from '../data/laws'
-import { Blobs } from '../components/ui'
+import { Blobs, HoverCorner } from '../components/ui'
 import { useStore } from '../lib/store'
 
 export function Mastery({ n }: { n: number }) {
@@ -39,7 +39,7 @@ export default function Laws() {
         <div className="grid-3" style={{ marginTop: 28 }}>
           {list.map((l, i) => (
             <motion.div key={l.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.04 }}>
-              <Link to={`/laws/${l.id}`} className={`folder c${i % 6}`} style={{ minHeight: 150, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <Link to={`/laws/${l.id}`} className={`folder hx hx-light c${i % 6}`} style={{ minHeight: 150, display: 'flex', flexDirection: 'column', gap: 6 }}>
                 <div className="row" style={{ justifyContent: 'space-between' }}>
                   <span className="mono tiny muted" style={{ textTransform: 'uppercase', letterSpacing: '0.08em' }}>{l.family}</span>
                   <Mastery n={mastery[l.id] ?? 0} />
@@ -47,6 +47,7 @@ export default function Laws() {
                 <b style={{ fontFamily: 'var(--font-head)', fontSize: 21, letterSpacing: '-0.02em' }}>{l.name}</b>
                 <span className="small" style={{ color: 'var(--ink-2)' }}>{l.short}</span>
                 {l.caseSlug && <span className="tiny" style={{ marginTop: 'auto', fontWeight: 600, color: 'var(--blue-deep)', display: 'flex', gap: 4, alignItems: 'center' }}><FolderSearch size={13} /> Has a case</span>}
+                <HoverCorner />
               </Link>
             </motion.div>
           ))}

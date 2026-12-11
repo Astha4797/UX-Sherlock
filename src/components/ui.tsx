@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, animate, motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { X, BookOpen, Search, ShoppingCart, TrainFront, ShoppingBasket, Wallet, FileText, Check } from 'lucide-react'
+import { X, ArrowRight, BookOpen, Search, ShoppingCart, TrainFront, ShoppingBasket, Wallet, FileText, Check } from 'lucide-react'
 import confetti from 'canvas-confetti'
 import { GLOSSARY } from '../data/glossary'
 import { getState } from '../lib/store'
@@ -168,5 +168,15 @@ export function SimLabel() {
     <Link to="/help#simulated" className="sim-label" title="How simulated data works">
       Simulated
     </Link>
+  )
+}
+
+/* ---------- Corner hover: a corner blob with an arrow that floods the card on hover ---------- */
+export function HoverCorner() {
+  return (
+    <>
+      <span className="hx-fill" aria-hidden="true" />
+      <span className="hx-arrow" aria-hidden="true"><ArrowRight size={16} strokeWidth={2.4} /></span>
+    </>
   )
 }

@@ -367,6 +367,31 @@ p { margin: 0; }
 .progress { height: 8px; border-radius: 99px; background: #e3e7ee; overflow: hidden; }
 .progress > span { display: block; height: 100%; border-radius: 99px; background: var(--green); transition: width 0.6s var(--ease); }
 
+/* ---------- corner hover (hx) ----------
+   A blob sits in the bottom-right corner with an arrow. On hover it grows to fill the card,
+   then settles into a soft tint. White cards use the brand gradient; filled cards (.hx-light) use white. */
+.hx { --hx-size: 52px; --hx-r: var(--r-lg); --hx-tint: 0.2;
+  --hx-bg: linear-gradient(120deg, #8c7bff 0%, #ff7ea6 60%, #ffb27a 100%);
+  --hx-arrow: #fff; --hx-arrow-on: var(--ink); position: relative; isolation: isolate; }
+.hx > *:not(.hx-fill):not(.hx-arrow) { position: relative; z-index: 1; }
+.hx-fill { position: absolute; right: 0; bottom: 0; z-index: 0; width: var(--hx-size); height: var(--hx-size);
+  background: var(--hx-bg); border-radius: var(--hx-size) 0 var(--hx-r) 0; pointer-events: none;
+  transition: width 0.45s var(--ease), height 0.45s var(--ease), border-radius 0.45s var(--ease), opacity 0.35s ease 0.18s; }
+.hx-arrow { position: absolute; right: 0; bottom: 0; z-index: 2; width: var(--hx-size); height: var(--hx-size);
+  display: grid; place-items: center; padding: 8px 0 0 8px; color: var(--hx-arrow); pointer-events: none;
+  transition: color 0.3s ease 0.1s, transform 0.35s var(--ease); }
+.hx:hover .hx-fill, .hx:focus-visible .hx-fill { width: 100%; height: 100%; border-radius: var(--hx-r); opacity: var(--hx-tint); }
+.hx:hover .hx-arrow, .hx:focus-visible .hx-arrow { color: var(--hx-arrow-on); transform: translateX(3px); }
+/* filled / gradient cards: white blob, colour arrow */
+.hx.hx-light { --hx-bg: #fff; --hx-arrow: var(--violet-ink); --hx-arrow-on: #fff; --hx-tint: 0.22; }
+.hx.hx-light .hx-fill { transition: width 0.45s var(--ease), height 0.45s var(--ease), border-radius 0.45s var(--ease), opacity 0.22s ease; }
+.folder.hx { --hx-size: 44px; --hx-r: 6px 16px 16px 16px; --hx-arrow-on: var(--ink); --hx-tint: 0.6; }
+.folder.hx .hx-fill { border-radius: var(--hx-size) 0 16px 0; }
+.folder.hx:hover .hx-fill, .folder.hx:focus-visible .hx-fill { border-radius: var(--hx-r); }
+.folder.hx::before { transition: box-shadow 0.35s ease 0.18s; }
+.folder.hx:hover::before, .folder.hx:focus-visible::before { box-shadow: inset 0 0 0 60px rgba(255,255,255,var(--hx-tint)); }
+.hx-room { padding-right: 46px; }
+
 /* law folders */
 .folder { position: relative; padding: 26px 18px 18px; border-radius: 6px 16px 16px 16px; text-decoration: none; color: var(--ink); display: block; border: 1px solid rgba(0,0,0,0.04); transition: transform 0.2s var(--ease); }
 .folder::before { content: ''; position: absolute; top: -10px; left: -1px; width: 44%; height: 14px; border-radius: 8px 10px 0 0; background: inherit; border: inherit; border-bottom: 0; }
