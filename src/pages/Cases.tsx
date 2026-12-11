@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Lock, Timer, ArrowRight, Check } from 'lucide-react'
+import { Lock, Timer, Check } from 'lucide-react'
 import { CASES, COMING_SOON, RANK_NAMES, isRankUnlocked } from '../data/cases'
 import { LAW } from '../data/laws'
-import { Blobs, CaseIcon } from '../components/ui'
+import { Blobs, CaseIcon, HoverCorner } from '../components/ui'
 import { useStore } from '../lib/store'
 
 export default function Cases() {
@@ -56,7 +56,7 @@ export default function Cases() {
                     )
                   return (
                     <motion.div key={c.slug} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}>
-                      <Link to={`/cases/${c.slug}`} className={`card case-card lift ${featured ? 'featured' : ''}`}>
+                      <Link to={`/cases/${c.slug}`} className={`card case-card lift hx ${featured ? 'featured hx-light' : ''}`}>
                         <div className="row" style={{ justifyContent: 'space-between' }}>
                           <span className={`tile sm ${featured ? '' : 'soft'}`} style={featured ? { background: 'rgba(255,255,255,0.25)' } : undefined}><CaseIcon icon={c.icon} size={18} /></span>
                           {p?.solved ? (
@@ -72,12 +72,13 @@ export default function Cases() {
                           <h3 className="h3" style={{ fontSize: 22, margin: '4px 0 6px' }}>{c.title}</h3>
                           <p className="small" style={{ opacity: featured ? 0.92 : 0.75 }}>{c.mystery}</p>
                         </div>
-                        <div className="row" style={{ marginTop: 'auto', justifyContent: 'space-between' }}>
+                        <div className="row hx-room" style={{ marginTop: 'auto', justifyContent: 'space-between' }}>
                           {p?.solved ? <span className="tag"><Check size={13} /> {LAW[c.law].name}</span> : <span className="tag">Law: hidden</span>}
                           <span className="row" style={{ gap: 4, fontWeight: 650, fontSize: 14 }}>
-                            {featured ? <>Start <ArrowRight size={15} /></> : <><Timer size={15} /> {c.minutes} min</>}
+                            {featured ? <>Start</> : <><Timer size={15} /> {c.minutes} min</>}
                           </span>
                         </div>
+                        <HoverCorner />
                       </Link>
                     </motion.div>
                   )

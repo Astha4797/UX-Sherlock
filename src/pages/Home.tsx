@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Search, Flame, Lightbulb, Check, X, MousePointerClick, FlaskConical, Wrench, ArrowRight, ShieldCheck, BookOpen, Sparkles, Zap, Target, Timer, ChevronRight } from 'lucide-react'
 import { Phone } from '../components/Phone'
-import { Blobs, CaseIcon } from '../components/ui'
+import { Blobs, CaseIcon, HoverCorner } from '../components/ui'
 import { Mascot, FlowLoop, MiniLoops, ORBIT } from '../components/HeroArt'
 import { CheckoutScene } from '../scenes/CheckoutScene'
 import { CASES } from '../data/cases'
@@ -184,7 +184,7 @@ export default function Home() {
               const featured = i === 0 && !p?.solved
               return (
                 <motion.div key={c.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }}>
-                  <Link to={`/cases/${c.slug}`} className={`card case-card lift ${featured ? 'featured' : ''}`}>
+                  <Link to={`/cases/${c.slug}`} className={`card case-card lift hx ${featured ? 'featured hx-light' : ''}`}>
                     <div className="row" style={{ justifyContent: 'space-between' }}>
                       <span className={`tile sm ${featured ? '' : 'soft'}`} style={featured ? { background: 'rgba(255,255,255,0.25)' } : undefined}><CaseIcon icon={c.icon} size={18} /></span>
                       {p?.solved ? <span className="status green"><span className="dot green" />Solved</span> : p && p.step > 0 ? <span className="status amber"><span className="dot amber" />In progress</span> : <span className="status" style={{ color: featured ? '#fff' : 'var(--blue-deep)' }}><span className="dot" style={{ background: featured ? '#fff' : 'var(--blue)' }} />New</span>}
@@ -194,10 +194,11 @@ export default function Home() {
                       <h3 className="h3" style={{ fontSize: 22, margin: '4px 0 6px' }}>{c.title}</h3>
                       <p className="small" style={{ opacity: featured ? 0.92 : 0.75 }}>{c.mystery}</p>
                     </div>
-                    <div className="row" style={{ marginTop: 'auto', justifyContent: 'space-between' }}>
+                    <div className="row hx-room" style={{ marginTop: 'auto', justifyContent: 'space-between' }}>
                       <div className="wrap-row"><span className="tag">{LAW[c.law].name.replace(/’s law|'s law/, '’s')}</span><span className="tag">Rookie</span></div>
                       <span className="row" style={{ gap: 4, fontWeight: 650, fontSize: 14 }}><Timer size={15} /> {c.minutes} min</span>
                     </div>
+                    <HoverCorner />
                   </Link>
                 </motion.div>
               )
@@ -231,9 +232,10 @@ export default function Home() {
             </div>
             <div className="grid-2" style={{ gap: 18, marginTop: 8 }}>
               {LAWS.slice(0, 4).map((l, i) => (
-                <Link key={l.id} to={`/laws/${l.id}`} className={`folder c${i}`}>
+                <Link key={l.id} to={`/laws/${l.id}`} className={`folder hx hx-light c${i}`}>
                   <b style={{ display: 'block', fontFamily: 'var(--font-head)', fontSize: 17 }}>{l.name}</b>
                   <span className="small muted">{l.family}</span>
+                  <HoverCorner />
                 </Link>
               ))}
             </div>
