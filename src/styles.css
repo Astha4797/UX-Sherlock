@@ -621,3 +621,27 @@ button.step-pill:not(:disabled):hover { background: rgba(255,255,255,0.7); borde
 .tf-paybtn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 14px; padding: 13px; font-weight: 750; font-size: 15px; color: #fff; background: linear-gradient(90deg, #ff8a3d, #ff4d2e); box-shadow: 0 6px 16px rgba(255,77,46,.35); }
 .tf-paybtn:disabled { background: linear-gradient(90deg, #ffc9a8, #ffb3a1); box-shadow: none; }
 .tf-paybar.big .tf-paybtn { padding: 19px; font-size: 17px; }
+
+/* Home hero: the case room (illustrated basement) */
+.room-hero { padding: 0; min-height: clamp(520px, 56.67vw, 900px); display: flex; align-items: center; overflow: hidden; background: #111829; color: #fff; }
+.room-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; filter: saturate(1.15) brightness(.72); }
+.room-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,26,66,.85) 0%, rgba(14,26,66,.45) 38%, rgba(14,26,66,0) 55%); }
+.room-inner { position: relative; z-index: 1; padding-block: 64px; width: 100%; max-width: none; padding-inline: max(5vw, 20px); }
+.room-inner > * { max-width: min(36vw, 560px); }
+.room-inner > .room-lede { max-width: min(31vw, 470px); }
+.room-title { font-family: var(--font-head); font-weight: 750; font-size: clamp(44px, 5.4vw, 84px); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 18px; color: #fff; text-shadow: 0 3px 0 #0B1030; max-width: 9.5em; }
+.room-lede { font-size: clamp(17px, 1.6vw, 20px); color: #D3DAF2; max-width: 30em; margin: 0 0 30px; }
+.room-small { font-size: 14px; color: #A3ABC6; margin: 16px 0 0; }
+.btn-game { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px; font-family: var(--font-head); font-weight: 700; font-size: 18px; color: #0B1030; background: #FFD36B; border: 3px solid #0B1030; border-radius: 14px; box-shadow: 0 5px 0 #0B1030; text-decoration: none; transition: transform .12s, box-shadow .12s; }
+.btn-game:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #0B1030; }
+.btn-game:active { transform: translateY(4px); box-shadow: 0 1px 0 #0B1030; }
+.btn-game:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .room-hero { flex-direction: column; align-items: stretch; min-height: 0; background: linear-gradient(#111829, #1D2844); }
+  .room-art { position: relative; order: 2; height: auto; aspect-ratio: 730 / 560; object-position: 92% 50%; }
+  .room-shade { display: none; }
+  .room-inner { order: 1; padding-block: 36px 28px; }
+  .room-inner > *, .room-inner > .room-lede { max-width: none; }
+  .room-title { font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn-game { transition: none; } }

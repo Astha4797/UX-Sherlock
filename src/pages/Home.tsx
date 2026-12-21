@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Search, Flame, Lightbulb, Check, X, MousePointerClick, FlaskConical, Wrench, ArrowRight, ShieldCheck, BookOpen, Sparkles, Zap, Target, Timer, ChevronRight } from 'lucide-react'
 import { Phone } from '../components/Phone'
 import { Blobs, CaseIcon } from '../components/ui'
-import { Mascot, FlowLoop, MiniLoops, ORBIT } from '../components/HeroArt'
 import { CheckoutScene } from '../scenes/CheckoutScene'
 import { CASES } from '../data/cases'
 import { LAWS, LAW } from '../data/laws'
@@ -91,39 +90,22 @@ function HeroCase() {
 }
 export default function Home() {
   const cases = useStore((s) => s.cases)
-  const inProgress = CASES.find((c) => cases[c.slug] && !cases[c.slug].solved && cases[c.slug].step > 0)
-  const solvedCount = CASES.filter((c) => cases[c.slug]?.solved).length
 
   return (
     <>
-      <section className="hero">
-        <Blobs preset="morning" />
-        <div className="wrap hero2">
-          <div className="hero2-left">
-            <motion.div className="mascot-wrap" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 200, damping: 16 }}>
-              {ORBIT.map(({ I, color, cls }) => (
-                <span key={cls} className={`float-tile sm orbit ${cls}`} aria-hidden><I size={20} color={color} strokeWidth={2.2} /></span>
-              ))}
-              <Mascot />
-            </motion.div>
-            <motion.h1 className="h-hero hero2-title" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
-              Find it. Fix it.<br /><span style={{ color: 'var(--blue)' }}>Prove it.</span>
-            </motion.h1>
-            <motion.p className="lede hero2-lede" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
-              Play broken apps. Learn UX laws by fixing them.
-            </motion.p>
-            <motion.div className="hero-cta hero2-cta" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.6 }}>
-              {inProgress ? (
-                <Link to={`/cases/${inProgress.slug}`} className="btn btn-primary btn-lg">Continue case {inProgress.num} <ArrowRight size={18} /></Link>
-              ) : (
-                <Link to={solvedCount ? '/cases' : '/cases/checkout-ghost'} className="btn btn-primary btn-lg">{solvedCount ? 'Pick your next case' : 'Play the first case'} <ArrowRight size={18} /></Link>
-              )}
-              <span className="small muted">Free · no sign-up · beginner friendly</span>
-            </motion.div>
-          </div>
-          <motion.div className="hero2-right" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
-            <FlowLoop />
-            <MiniLoops />
+      <section className="hero room-hero">
+        <img className="room-art" src="/case-room.svg" alt="" aria-hidden />
+        <div className="room-shade" aria-hidden />
+        <div className="wrap room-inner">
+          <motion.h1 className="room-title" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
+            Bad design<br />leaves clues.
+          </motion.h1>
+          <motion.p className="room-lede" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
+            Solve mysteries hidden in real apps. Spot what’s broken, fix it, and learn the UX laws behind it.
+          </motion.p>
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.6 }}>
+            <Link to="/cases" className="btn-game">Browse all cases <ArrowRight size={18} /></Link>
+            <p className="room-small">Free to play · No signup</p>
           </motion.div>
         </div>
       </section>
