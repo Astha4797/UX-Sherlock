@@ -55,7 +55,7 @@
   --shadow-lg: 0 6px 0 var(--night);
   --folder-0: #e5dfff; --folder-1: #ffe1cc; --folder-2: #d6e5ff; --folder-3: #d3f3e4; --folder-4: #fff0b8; --folder-5: #ffd9e7;
   --featured: linear-gradient(135deg, #8c7bff 0%, #ff7ea6 60%, #ffb27a 100%);
-  --nav-glass: rgba(243, 245, 249, .86);
+  --nav-glass: rgba(243, 245, 249, .95);
   --r-sm: 10px;
   --r: 14px;
   --r-lg: 18px;
@@ -100,7 +100,7 @@ html[data-theme="night"] {
   --lilac: #8c7bff;
   --folder-0: #6a57f0; --folder-1: #e0584c; --folder-2: #3d7bff; --folder-3: #1f9e7f; --folder-4: #e08a2e; --folder-5: #d6588f;
   --featured: linear-gradient(135deg, #6a57f0 0%, #d6588f 60%, #ff9f43 100%);
-  --nav-glass: rgba(17, 28, 64, .88);
+  --nav-glass: rgba(17, 28, 64, .95);
   color-scheme: dark;
 }
 
@@ -120,7 +120,7 @@ html[data-theme="paper"] {
   --lilac: #8c7bff;
   --folder-0: #8c7bff; --folder-1: #ff9f43; --folder-2: #4d8dff; --folder-3: #2ec4a0; --folder-4: #ffd36b; --folder-5: #ff7eb6;
   --featured: #ff6b5e;
-  --nav-glass: rgba(255, 246, 230, .9);
+  --nav-glass: rgba(255, 246, 230, .96);
 }
 
 /* Inside phone screens the apps keep their own light, real-app look */
@@ -914,3 +914,43 @@ html[data-theme="paper"] .h1 .hl, html[data-theme="paper"] .h1 em { background: 
 .theme-toggle .tt-opt.on { background: var(--pop-yellow); color: var(--night); }
 .theme-toggle:hover .tt-opt:not(.on) { color: var(--ink); }
 html[data-theme] .nav-links a.active, html[data-theme] .tabbar a.active { color: var(--night); }
+
+/* ---------- Problem log fixes (Dec 2026) ---------- */
+/* #2 Logo: wordmark sits on the same baseline as the UX letters in the mark, not centred on the hat */
+.logo { align-items: flex-end; gap: 8px; }
+.logo-text { line-height: 1; padding-bottom: 6px; }
+@media (max-width: 860px) { .logo .logo-mark { width: 40px; height: 40px; } .logo-text { padding-bottom: 5px; } }
+
+/* #5 Nav: solid page colour at the top; on scroll a near-opaque bar (no muddy bleed-through),
+   a hard ink line + soft shadow, and the bar eases down to a slimmer height */
+.nav { background: var(--page); transition: background .3s var(--ease), box-shadow .3s var(--ease); }
+.nav-inner { transition: height .3s var(--ease); }
+.nav.scrolled { background: var(--nav-glass); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 2px 0 var(--night), 0 12px 24px -16px rgba(11, 16, 48, .45); }
+@media (min-width: 861px) { .nav.scrolled .nav-inner { height: 60px; } }
+@media (prefers-reduced-motion: reduce) { .nav, .nav-inner { transition: none; } }
+
+/* #6 + #8 Live case: the 62% stat leads, the task card sits beside the phone so it stays in view while tapping */
+.try-now .try-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; max-width: 1000px; margin: 0 auto; align-items: center; }
+.try-left { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.try-left .hero-task { width: 100%; max-width: 460px; margin-top: 16px; }
+.try-now .hero-case { width: 300px; max-width: 100%; margin: 0 auto; }
+.try-now .hero-case-label { justify-content: center; gap: 10px; margin-bottom: 10px; }
+.try-now .hero-case .phone { height: 560px; max-width: 300px; margin: 0 auto; }
+.quit-stat { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; max-width: 460px; margin-top: 20px; padding: 14px 18px; background: var(--surface); border: 2px solid var(--night); border-radius: var(--r-lg); box-shadow: var(--shadow); }
+.quit-num { font-family: var(--font-head); font-weight: 800; font-size: 60px; letter-spacing: -0.05em; line-height: 1; color: var(--red); }
+.quit-text { font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+.quit-text b { display: block; margin-top: 4px; color: var(--ink); font-weight: 650; }
+.quit-arrow { color: var(--red); flex: none; }
+@media (prefers-reduced-motion: no-preference) { .quit-arrow { animation: quit-nudge 1.4s var(--ease) infinite; } }
+@keyframes quit-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+@media (max-width: 780px) {
+  .try-now .try-grid { grid-template-columns: 1fr; gap: 0; }
+  .try-left { display: contents; }
+  .try-now .hero-case { order: 1; margin-top: 24px; }
+  .try-left .hero-task { order: 2; position: sticky; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 5; max-width: none; box-shadow: var(--shadow-lg); }
+  .try-left > .btn { order: 3; align-self: center; }
+  .try-left .hero-task { padding: 10px 12px; }
+  .try-left .hero-task .idle-sub { display: none; }
+  .quit-num { font-size: 48px; }
+  .quit-arrow { transform: rotate(90deg); animation: none; }
+}
