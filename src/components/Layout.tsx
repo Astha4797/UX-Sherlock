@@ -4,13 +4,19 @@ import { Home, FolderSearch, Zap, BookOpen, Award, Star } from 'lucide-react'
 import { useStore } from '../lib/store'
 import { CASES } from '../data/cases'
 
-// Case-file mark: ink folder, blue tab, "UX" stamped in white. Drawn on a 32px grid.
+// Detective mark: "UX" wearing a deerstalker hat (blue check on the crown). Drawn on a 32px grid.
+const HAT_CROWN = 'M7.4 13.4C7.4 7.4 11.2 3.8 16 3.8s8.6 3.6 8.6 9.6z'
 export function LogoMark({ size = 34 }: { size?: number }) {
   return (
     <svg className="logo-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M2 10.5A2.5 2.5 0 0 1 4.5 8h7l3 3h13A2.5 2.5 0 0 1 30 13.5v12A2.5 2.5 0 0 1 27.5 28h-23A2.5 2.5 0 0 1 2 25.5z" fill="#14161c" />
-      <path d="M2 10.5A2.5 2.5 0 0 1 4.5 8h7l3 3H2z" fill="#3d7bff" />
-      <path d="M7.8 14.5v5.2a3.2 3.2 0 0 0 6.4 0v-5.2M18 14.5l6.4 9.5M24.4 14.5L18 24" fill="none" stroke="#fff" strokeWidth={3.1} strokeLinecap="round" strokeLinejoin="round" />
+      <clipPath id="logo-hat-crown"><path d={HAT_CROWN} /></clipPath>
+      <path d={HAT_CROWN} fill="#14161c" />
+      <g clipPath="url(#logo-hat-crown)" fill="none" stroke="#3d7bff" strokeWidth={1.2}>
+        <path d="M5 9.6h22M12.8 2v12M19.2 2v12" />
+      </g>
+      <path d="M8.4 12.2C5.8 12 3 12.8 1.2 15c3 .7 6.2.2 8-1zM23.6 12.2c2.6-.2 5.4.6 7.2 2.8-3 .7-6.2.2-8-1z" fill="#14161c" />
+      <path d="M16 3.9c-1.6-2-3.7-2.1-4-.8-.2 1 1.8 1.4 4 .8zm0 0c1.6-2 3.7-2.1 4-.8.2 1-1.8 1.4-4 .8z" fill="#14161c" />
+      <path d="M6.6 18v5.4a3 3 0 0 0 6 0V18M18.8 18l6.4 10M25.2 18l-6.4 10" fill="none" stroke="#14161c" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
