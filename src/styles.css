@@ -178,6 +178,8 @@ p { margin: 0; }
 .nav-inner { display: flex; align-items: center; gap: 24px; height: 72px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 750; font-size: 19px; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
 .logo .logo-mark { flex: none; display: block; }
+.logo-mark .logo-ink { fill: var(--ink); }
+.logo-mark .logo-x { stroke: var(--blue); }
 .nav-links { display: flex; gap: 4px; margin: 0 auto; }
 .nav-links a { padding: 8px 14px; border-radius: 10px; color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 15px; transition: background 0.15s, color 0.15s; }
 .nav-links a:hover { background: rgba(20,22,28,0.05); }
@@ -737,8 +739,6 @@ a { color: var(--blue-deep); }
 .nav-links a:hover { background: rgba(255,255,255,.06); }
 .nav-links a.active { color: #fff; background: var(--surface-2); box-shadow: none; }
 .logo { color: var(--ink); }
-.logo-mark [fill="#14161c"] { fill: var(--ink); }
-.logo-mark [stroke="#14161c"] { stroke: var(--ink); }
 .xp-chip { background: var(--surface); border: 2px solid var(--night); color: var(--ink); }
 @media (max-width: 860px) {
   .tabbar { background: rgba(17, 28, 64, .95); border-top: 2px solid var(--night); }

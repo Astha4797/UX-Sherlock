@@ -1,22 +1,45 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Home, FolderSearch, Zap, BookOpen, Award, Star } from 'lucide-react'
 import { useStore } from '../lib/store'
 import { CASES } from '../data/cases'
 
-// Detective mark: "UX" wearing a deerstalker hat (blue check on the crown). Drawn on a 32px grid.
-const HAT_CROWN = 'M7.4 13.4C7.4 7.4 11.2 3.8 16 3.8s8.6 3.6 8.6 9.6z'
-export function LogoMark({ size = 34 }: { size?: number }) {
+// Detective mark: the U is a detective's face in profile (nose, chin, eye) under a
+// deerstalker hat, and the X is the clue in blue. Drawn on a 64px grid. Hat seams and
+// the gap under the brim are cut out with a mask, so the mark works on any background.
+const MARK = {
+  crown: 'M13 31C13 17 21.5 8.5 32.5 8.5S52 17 52 29z',
+  seams: 'M32.5 9.5C28.5 15 26.6 22 26.8 30.5M32.5 9.5c4.6 5 7.4 11.6 8.4 19.8M32.5 9.5c-7 3.6-12.4 10.6-14 20',
+  bow: 'M32.4 8.2c-3-4-7.2-4.2-7.6-2-.4 2 3.6 2.8 7.6 2zm.2 0c3.2-4 7.4-4 7.8-1.8.3 2-3.8 2.6-7.8 1.8z',
+  brim: 'M4.8 36.6C14 27.4 41 23.6 60.4 30.4c-1 3.4-4.6 5-9 4.2C36 31.8 20 33 7.6 39.6c-1.8.4-3.4-.9-2.8-3z',
+  brimLine: 'M10 34.4C21 29 38 27.4 52.6 30',
+  u: 'M10 27V37.4L3.6 43.8c-.7.9-.3 1.9.8 2.1L10 47.2V44a14 14 0 0 0 28 0V27zM17.4 27v17a6.6 6.6 0 0 0 13.2 0V27z',
+  x: 'M40 27l16 31M56 27l-16 31',
+}
+const HAT_FLIP = 'translate(64 -6) scale(-1 1)'
+export function LogoMark({ size = 40 }: { size?: number }) {
+  const id = 'logo-cut-' + useId().replace(/[^a-zA-Z0-9]/g, '')
   return (
-    <svg className="logo-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <clipPath id="logo-hat-crown"><path d={HAT_CROWN} /></clipPath>
-      <path d={HAT_CROWN} fill="#14161c" />
-      <g clipPath="url(#logo-hat-crown)" fill="none" stroke="#3d7bff" strokeWidth={1.2}>
-        <path d="M5 9.6h22M12.8 2v12M19.2 2v12" />
+    <svg className="logo-mark" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+      <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+        <rect width="64" height="64" fill="#fff" />
+        <g transform={HAT_FLIP}>
+          <path d={MARK.brim} fill="#000" stroke="#000" strokeWidth={2.6} />
+          <path d={MARK.brim} fill="#fff" />
+          <path d={MARK.seams} fill="none" stroke="#000" strokeWidth={1.5} strokeLinecap="round" />
+          <path d={MARK.brimLine} fill="none" stroke="#000" strokeWidth={1.4} strokeLinecap="round" />
+        </g>
+      </mask>
+      <g mask={`url(#${id})`}>
+        <path className="logo-ink" fillRule="evenodd" d={MARK.u} />
+        <path className="logo-x" d={MARK.x} strokeWidth={7.4} />
+        <circle className="logo-ink" cx="22.4" cy="38.6" r="2.4" />
+        <g className="logo-ink" transform={HAT_FLIP}>
+          <path d={MARK.crown} />
+          <path d={MARK.bow} />
+          <path d={MARK.brim} />
+        </g>
       </g>
-      <path d="M8.4 12.2C5.8 12 3 12.8 1.2 15c3 .7 6.2.2 8-1zM23.6 12.2c2.6-.2 5.4.6 7.2 2.8-3 .7-6.2.2-8-1z" fill="#14161c" />
-      <path d="M16 3.9c-1.6-2-3.7-2.1-4-.8-.2 1 1.8 1.4 4 .8zm0 0c1.6-2 3.7-2.1 4-.8.2 1-1.8 1.4-4 .8z" fill="#14161c" />
-      <path d="M6.6 18v5.4a3 3 0 0 0 6 0V18M18.8 18l6.4 10M25.2 18l-6.4 10" fill="none" stroke="#14161c" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
