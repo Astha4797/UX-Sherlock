@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { ToastProvider } from './components/ui'
@@ -12,6 +12,30 @@ import Play from './pages/Play'
 import Casebook from './pages/Casebook'
 import { Help, Privacy, NotFound } from './pages/Static'
 
+const THEMES = [['day', 'A · Day'], ['night', 'B · Night'], ['paper', 'C · Paper']] as const
+function readTheme() {
+  const q = new URLSearchParams(location.search).get('v')
+  const t = q ?? sessionStorage.getItem('theme') ?? 'day'
+  return THEMES.some(([k]) => k === t) ? t : 'day'
+}
+
+/* Preview only: switch between the colour versions */
+function ThemeSwitch() {
+  const [theme, setTheme] = useState(readTheme)
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    sessionStorage.setItem('theme', theme)
+  }, [theme])
+  return (
+    <div className="theme-switch" role="group" aria-label="Colour version">
+      <span>Version</span>
+      {THEMES.map(([k, label]) => (
+        <button key={k} className={theme === k ? 'on' : ''} onClick={() => setTheme(k)}>{label}</button>
+      ))}
+    </div>
+  )
+}
+
 export default function App() {
   const reduce = useStore((s) => s.reduceMotion)
   useEffect(() => {
@@ -19,6 +43,7 @@ export default function App() {
   }, [reduce])
   return (
     <ToastProvider>
+      <ThemeSwitch />
       <Routes>
         <Route path="/cases/:slug" element={<CasePlayer />} />
         <Route element={<Layout />}>

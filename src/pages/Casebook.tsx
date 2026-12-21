@@ -71,7 +71,7 @@ export default function Casebook() {
                   <Link key={c.slug} to={`/cases/${c.slug}`} className="list-row">
                     <span className="tile soft sm"><CaseIcon icon={c.icon} size={17} /></span>
                     <span className="grow"><b style={{ display: 'block' }}>{c.title}</b><span className="small muted">{LAW[c.law].name}{p.result ? ` · ${p.result.before}% → ${p.result.after}%` : ''}</span></span>
-                    <span className="row" style={{ gap: 2 }}>{[1, 2, 3].map((i) => <Star key={i} size={14} fill={i <= (p.stars ?? 0) ? 'var(--amber)' : 'rgba(255,255,255,0.18)'} color={i <= (p.stars ?? 0) ? 'var(--amber)' : 'rgba(255,255,255,0.18)'} />)}</span>
+                    <span className="row" style={{ gap: 2 }}>{[1, 2, 3].map((i) => <Star key={i} size={14} fill={i <= (p.stars ?? 0) ? 'var(--amber)' : 'var(--line)'} color={i <= (p.stars ?? 0) ? 'var(--amber)' : 'var(--line)'} />)}</span>
                     <b className="small" style={{ minWidth: 44, textAlign: 'right' }}>{p.points}</b>
                   </Link>
                 )
