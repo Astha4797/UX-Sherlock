@@ -19,7 +19,7 @@ export type CaseDef = {
   rank: 1 | 2 | 3
   minutes: number
   law: LawId
-  icon: 'cart' | 'train' | 'basket' | 'wallet' | 'form'
+  icon: 'phone' | 'cart' | 'train' | 'basket' | 'wallet' | 'form'
   mystery: string
   task: string
   measure: 'time' | 'extra'
@@ -49,22 +49,22 @@ export const CASES: CaseDef[] = [
   {
     slug: 'checkout-ghost',
     num: '001',
-    title: 'The checkout ghost',
-    app: 'Tiffinly',
-    appKind: 'Food delivery app',
+    title: 'The payment ghost',
+    app: 'Rechargo',
+    appKind: 'Mobile recharge app',
     rank: 1,
     minutes: 4,
     law: 'hicks',
-    icon: 'cart',
-    mystery: '62% of people quit on this checkout screen.',
-    task: 'Order the paneer tikka bowl. Pay any way you like.',
+    icon: 'phone',
+    mystery: '62% of people quit on this payment screen.',
+    task: 'Recharge with the ₹349 plan. Pay any way you like.',
     measure: 'time',
-    metric: 'orders completed',
+    metric: 'recharges completed',
     base: 38,
     passDiff: 10,
     elements: [
       { id: 'header', label: 'Top bar', why: 'The top bar is plain and clear. Nobody gets stuck there.' },
-      { id: 'order', label: 'Order summary', why: 'The order and price are clear. Look at what people must do next.' },
+      { id: 'order', label: 'Plan summary', why: 'The plan and price are clear. Look at what people must do next.' },
       { id: 'coupon', label: 'Coupon note', why: 'The coupon is already applied. It asks nothing of the shopper.' },
       { id: 'payments', label: 'Payment options list' },
       { id: 'pay', label: 'Pay button', why: 'The Pay button is big and near the thumb. People rarely even reach it.' },
@@ -74,7 +74,7 @@ export const CASES: CaseDef[] = [
     lawOptions: ['fitts', 'hicks', 'jakob', 'miller'],
     lawWrong: {
       fitts: 'The buttons here are big enough and easy to reach. Size is not the problem.',
-      jakob: 'This checkout looks like most others. Familiar layout is not the issue.',
+      jakob: 'This payment screen looks like most others. Familiar layout is not the issue.',
       miller: 'Nobody has to remember anything here. They have to choose.',
     },
     explain: 'Ten options, none picked, all equally loud. Every extra choice adds thinking time, so people stall and leave.',
@@ -85,12 +85,12 @@ export const CASES: CaseDef[] = [
       ],
       heatSummary: 'Taps are spread all over the payment list, plus lots of scrolling up and down. Very few reach Pay.',
       funnel: [
-        { label: 'Opened cart', n: 1000 },
-        { label: 'Reached checkout', n: 820 },
+        { label: 'Picked a plan', n: 1000 },
+        { label: 'Reached payment', n: 820 },
         { label: 'Picked a payment', n: 410 },
         { label: 'Paid', n: 312 },
       ],
-      funnelNote: 'The biggest drop is between reaching checkout and picking a payment.',
+      funnelNote: 'The biggest drop is between reaching the payment screen and picking a way to pay.',
       quotes: [
         { text: 'I didn’t know which one was cheapest, so I closed the app.', who: 'Simulated user, Pune, 22' },
         { text: 'Why would I need EMI for ₹349?', who: 'Simulated user, Kochi, 31' },
@@ -105,8 +105,8 @@ export const CASES: CaseDef[] = [
       { id: 'timer', label: 'Add a “Hurry! Offer ends in 3 min” banner', delta: -5, why: 'Fake urgency adds pressure and distrust, and the choice is still hard.' },
     ],
     hints: {
-      0: ['Just try to order. Notice the moment you slow down.', 'Watch how long you spend on the payment part.', 'Count how many choices you had to read before paying.'],
-      1: ['Start with the funnel. Where is the biggest drop?', 'Many people reach checkout but never pick a payment.', 'The problem is about deciding, not about tapping.'],
+      0: ['Just try to recharge. Notice the moment you slow down.', 'Watch how long you spend on the payment part.', 'Count how many choices you had to read before paying.'],
+      1: ['Start with the funnel. Where is the biggest drop?', 'Many people reach the payment screen but never pick a way to pay.', 'The problem is about deciding, not about tapping.'],
       2: ['Which part made people stop and think?', 'It is a list.', 'The law you need is about how the number of choices affects decision time.'],
       3: ['What would make choosing faster?', 'Fewer choices up front. A smart default helps too.', 'Show the most used options first and tuck the rest away.'],
       4: ['Look at which change cut the number of choices.', 'Extra pressure or decoration does not make a choice easier.', 'Try showing fewer options and picking one for people.'],

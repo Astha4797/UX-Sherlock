@@ -12,7 +12,7 @@ import { useStore } from '../lib/store'
 const fadeUp = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const } }
 
 
-const HERO_HINTS = ['Where would a hungry shopper slow down before paying?', 'Look at the part with the most things to read.', 'Count how many choices people must make.']
+const HERO_HINTS = ['Where would someone slow down before paying?', 'Look at the part with the most things to read.', 'Count how many choices people must make.']
 
 function HeroCase({ intro, after }: { intro: ReactNode; after?: ReactNode }) {
   const [picked, setPicked] = useState<string | null>(null)
@@ -28,10 +28,10 @@ function HeroCase({ intro, after }: { intro: ReactNode; after?: ReactNode }) {
     setChecked(true)
     if (picked === 'payments') setWon(true)
   }
-  const PART_NAMES: Record<string, string> = { header: 'Top bar', order: 'Order summary', coupon: 'Coupon note', payments: 'Payment options', pay: 'Pay button' }
+  const PART_NAMES: Record<string, string> = { header: 'Top bar', order: 'Plan summary', coupon: 'Coupon note', payments: 'Payment options', pay: 'Pay button' }
   const wrongMsg: Record<string, string> = {
     header: 'The top bar is fine.',
-    order: 'The order summary is clear.',
+    order: 'The plan summary is clear.',
     coupon: 'The coupon is harmless.',
     pay: 'The button is easy to hit. People rarely get that far.',
   }
@@ -85,9 +85,9 @@ function HeroCase({ intro, after }: { intro: ReactNode; after?: ReactNode }) {
       <div className="hero-case">
         <div className="hero-case-label">
           <span className="live"><span className="dot" /> Live case</span>
-          <span className="muted">Tiffinly · food app checkout</span>
+          <span className="muted">Rechargo · recharge app</span>
         </div>
-        <Phone inspect={!won} picked={won || checked ? null : picked} solvedEl={won ? 'payments' : null} wrongEl={checked && !won ? picked : null} onPick={pick} label="Tiffinly checkout. Tap what's broken.">
+        <Phone inspect={!won} picked={won || checked ? null : picked} solvedEl={won ? 'payments' : null} wrongEl={checked && !won ? picked : null} onPick={pick} label="Rechargo payment screen. Tap what's broken.">
         <CheckoutScene fixes={[]} />
       </Phone>
       </div>
@@ -107,11 +107,11 @@ export default function Home() {
             Bad design<br />leaves clues.
           </motion.h1>
           <motion.p className="room-lede" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
-            Solve mysteries hidden in real apps. Spot what’s broken and learn the UX laws behind it.
+            Solve mysteries hidden in realistic apps. Spot what’s broken and learn the UX laws behind it.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.6 }}>
             <Link to="/cases" className="btn-game">Browse all cases <ArrowRight size={18} /></Link>
-            <p className="room-small">Free to play · No signup</p>
+            <p className="room-small">{CASES.length} cases · {LAWS.length} UX laws · about 4 min each · Free, no signup · Beta</p>
           </motion.div>
         </div>
       </section>
@@ -125,7 +125,7 @@ export default function Home() {
               <h2 className="h1">Spot what’s broken.</h2>
               <div className="quit-stat">
                 <span className="quit-num">62%</span>
-                <span className="quit-text">of shoppers quit on this checkout. <b>Find out why: tap the part of the phone you think is the problem.</b></span>
+                <span className="quit-text">of people quit on this payment screen. <b>Find out why: tap the part of the phone you think is the problem.</b></span>
                 <ArrowRight className="quit-arrow" size={28} aria-hidden />
               </div>
             </>}
@@ -167,7 +167,7 @@ export default function Home() {
           <motion.div {...fadeUp} className="row" style={{ justifyContent: 'space-between', marginBottom: 24, flexWrap: 'wrap' }}>
             <div>
               <div className="eyebrow" style={{ marginBottom: 10 }}>Open cases</div>
-              <h2 className="h1">Real apps. Hidden problems.</h2>
+              <h2 className="h1">Realistic apps. Hidden problems.</h2>
             </div>
             <Link to="/cases" className="btn btn-ghost">All cases <ArrowRight size={16} /></Link>
           </motion.div>
@@ -256,7 +256,7 @@ export default function Home() {
             <Blobs preset="sunset" />
             <div style={{ position: 'relative' }}>
               <h2 className="h1" style={{ marginBottom: 12 }}>Your first case is waiting.</h2>
-              <p className="lede" style={{ margin: '0 auto 24px' }}>A food app is losing 6 in 10 shoppers at checkout. Find out why.</p>
+              <p className="lede" style={{ margin: '0 auto 24px' }}>A recharge app is losing 6 in 10 people on its payment screen. Find out why.</p>
               <Link to="/cases/checkout-ghost" className="btn btn-primary btn-lg">Start investigating <ArrowRight size={18} /></Link>
             </div>
           </motion.div>

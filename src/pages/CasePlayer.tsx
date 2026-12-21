@@ -37,7 +37,7 @@ function Player({ c }: { c: CaseDef }) {
     document.title = `${c.title} · UX Sherlock`
     window.scrollTo(0, 0)
     return () => {
-      document.title = "UX Sherlock · Don't memorise UX. Prove it."
+      document.title = "UX Sherlock · Bad design leaves clues."
     }
   }, [c])
 

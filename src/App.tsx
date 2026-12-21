@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { ToastProvider } from './components/ui'
 import { useStore } from './lib/store'
 import './lib/theme'
@@ -15,11 +16,13 @@ import { Help, Privacy, NotFound } from './pages/Static'
 
 export default function App() {
   const reduce = useStore((s) => s.reduceMotion)
+  const { pathname } = useLocation()
   useEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', reduce)
   }, [reduce])
   return (
     <ToastProvider>
+      <ErrorBoundary resetKey={pathname}>
       <Routes>
         <Route path="/cases/:slug" element={<CasePlayer />} />
         <Route element={<Layout />}>
@@ -34,6 +37,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
+      </ErrorBoundary>
     </ToastProvider>
   )
 }

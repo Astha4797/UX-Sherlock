@@ -20,7 +20,7 @@ export const LAWS: Law[] = [
   {
     id: 'hicks', name: "Hick's law", short: 'More choices, slower decisions.', family: 'Choices',
     meaning: 'Every extra option adds a little thinking time. Too many, and people stall or give up.',
-    seenIn: 'A food app that shows 10 ways to pay for a ₹349 order.',
+    seenIn: 'A recharge app that shows 10 ways to pay for a ₹349 plan.',
     bad: 'Ten payment options, none picked, all looking equally important.',
     good: 'The 3 most-used options first, UPI already picked, the rest under "More ways to pay".',
     move: 'Cut, group or hide options. Pick a smart default.',

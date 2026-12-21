@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronDown, ChevronRight, Smartphone, Landmark, Wallet, Clock, CalendarRange, Gift, UtensilsCrossed, Banknote, CheckCircle2, Timer, MapPin, BadgePercent, Bike } from 'lucide-react'
+import { ChevronLeft, ChevronDown, ChevronRight, Smartphone, Landmark, Wallet, Clock, CalendarRange, Gift, Star, QrCode, CheckCircle2, Timer, BadgePercent, Signal } from 'lucide-react'
 import { StatusBar } from '../components/Phone'
 import type { SceneProps } from './types'
 
-/* Tiffinly: a fictional Indian food delivery brand. Warm tomato orange. */
+/* Rechargo: a fictional Indian mobile recharge app. Warm orange. */
 
 function CardArt({ tone }: { tone: 'navy' | 'teal' }) {
   const [a, b] = tone === 'navy' ? ['#2b3a67', '#4b5fa8'] : ['#0f766e', '#22a39a']
@@ -34,24 +34,21 @@ const OPTIONS: Opt[] = [
   { id: 'wallet', label: 'Wallet', sub: 'Use your wallet balance', art: ico(Wallet, '#0e9f6e'), bg: '#e3f6ec' },
   { id: 'paylater', label: 'Pay later', sub: 'Pay in 15 days', art: ico(Clock, '#d97706'), bg: '#fff4d9' },
   { id: 'emi', label: 'EMI', sub: 'From ₹117/month', art: ico(CalendarRange, '#db2777'), bg: '#fde8f1' },
-  { id: 'gift', label: 'Gift card', sub: 'Redeem a Tiffinly gift card', art: ico(Gift, '#e11d48'), bg: '#fde9ec' },
-  { id: 'meal', label: 'Meal card', sub: 'Sodexo-style meal cards', art: ico(UtensilsCrossed, '#ea580c'), bg: '#ffeee3' },
-  { id: 'cod', label: 'Cash on delivery', sub: 'Pay when it arrives', art: ico(Banknote, '#16a34a'), bg: '#e6f7ea' },
+  { id: 'gift', label: 'Gift card', sub: 'Redeem a Rechargo gift card', art: ico(Gift, '#e11d48'), bg: '#fde9ec' },
+  { id: 'points', label: 'Reward points', sub: 'Use points from past recharges', art: ico(Star, '#ea580c'), bg: '#ffeee3' },
+  { id: 'qr', label: 'Scan a QR', sub: 'Pay from another phone', art: ico(QrCode, '#16a34a'), bg: '#e6f7ea' },
 ]
-const TOP = ['upi', 'debit', 'cod']
+const TOP = ['upi', 'debit', 'credit']
 
-function Bowl() {
+function PlanArt() {
   return (
     <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden>
       <circle cx="23" cy="23" r="23" fill="#ffe7d6" />
-      <circle cx="23" cy="24" r="16" fill="#fff" />
-      <circle cx="23" cy="24" r="13" fill="#f6b26b" />
-      <rect x="15" y="18" width="7" height="7" rx="2" fill="#fff4e0" transform="rotate(-12 18 21)" />
-      <rect x="24" y="22" width="7" height="7" rx="2" fill="#fff4e0" transform="rotate(10 27 25)" />
-      <rect x="18" y="27" width="6" height="6" rx="2" fill="#fff4e0" />
-      <circle cx="28" cy="18" r="2.2" fill="#3fa34d" />
-      <circle cx="16" cy="29" r="1.8" fill="#3fa34d" />
-      <circle cx="30" cy="30" r="1.6" fill="#e2483d" />
+      <rect x="15" y="9" width="16" height="28" rx="4" fill="#fff" stroke="#f08a3c" strokeWidth="2" />
+      <rect x="20" y="32" width="6" height="1.8" rx="0.9" fill="#f08a3c" />
+      <rect x="19" y="23" width="2.4" height="5" rx="1" fill="#f6b26b" />
+      <rect x="22.4" y="20" width="2.4" height="8" rx="1" fill="#f08a3c" />
+      <rect x="25.8" y="16" width="2.4" height="12" rx="1" fill="#e2541c" />
     </svg>
   )
 }
@@ -71,9 +68,9 @@ export function CheckoutScene({ fixes, onEvent }: SceneProps) {
         <span className="tf-back"><ChevronLeft size={18} aria-hidden /></span>
         <div className="tf-head-mid">
           <div className="tf-title">Payment</div>
-          <div className="tf-addr"><MapPin size={11} aria-hidden /> Home · Koramangala</div>
+          <div className="tf-addr">Prepaid · 98765 43210</div>
         </div>
-        <span className="tf-logo" aria-label="Tiffinly">t</span>
+        <span className="tf-logo" aria-label="Rechargo">r</span>
       </div>
       <div className="app-body tf-body">
         {has('timer') && (
@@ -82,21 +79,21 @@ export function CheckoutScene({ fixes, onEvent }: SceneProps) {
           </div>
         )}
         <div className="tf-card tf-order" data-el="order">
-          <Bowl />
+          <PlanArt />
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div className="tf-item">Paneer tikka bowl</div>
-            <div className="tf-meta"><Bike size={12} aria-hidden /> Arrives in 25–30 min</div>
+            <div className="tf-item">28-day plan</div>
+            <div className="tf-meta"><Signal size={12} aria-hidden /> 2 GB/day</div>
           </div>
           <div style={{ textAlign: 'right' }}>
             <div className="tf-price">₹349</div>
-            <div className="tf-free">Free delivery</div>
+            <div className="tf-free">No extra fee</div>
           </div>
         </div>
         <div className="tf-coupon" data-el="coupon">
           <span className="tf-coupon-ico"><BadgePercent size={15} aria-hidden /></span>
           <div style={{ flex: 1 }}>
-            <b>TASTY50 applied</b>
-            <div>₹50 off on your next order</div>
+            <b>RECHARGE20 applied</b>
+            <div>₹20 cashback after you pay</div>
           </div>
         </div>
         <div className="tf-card tf-pay-list" data-el="payments">
@@ -140,7 +137,7 @@ export function CheckoutScene({ fixes, onEvent }: SceneProps) {
       </div>
       {done && (
         <div className="app-toast" role="status">
-          <CheckCircle2 size={18} color="#1faf68" /> Order placed! Your bowl is on its way.
+          <CheckCircle2 size={18} color="#1faf68" /> Recharge done! Your ₹349 plan is active.
         </div>
       )}
     </div>

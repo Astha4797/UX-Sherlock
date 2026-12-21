@@ -38,13 +38,20 @@ const fresh = (): State => ({ v: 1, cases: {}, xp: 0, days: [], mastery: {}, rou
 let storageOk = true
 function load(): State {
   try {
-    // Every page load starts clean (first case, no XP, nothing solved).
-    // Only the reduce-motion preference survives a refresh.
+    // Progress is kept in this browser across visits. Reset lives in the Casebook.
     const raw = localStorage.getItem(KEY)
     const prev = raw ? (JSON.parse(raw) as Partial<State>) : {}
-    const s = { ...fresh(), reduceMotion: !!prev.reduceMotion }
-    localStorage.setItem(KEY, JSON.stringify(s))
-    return s
+    const base = fresh()
+    return {
+      ...base,
+      ...prev,
+      v: 1,
+      cases: prev.cases && typeof prev.cases === 'object' ? prev.cases : base.cases,
+      mastery: prev.mastery && typeof prev.mastery === 'object' ? prev.mastery : base.mastery,
+      rounds: prev.rounds && typeof prev.rounds === 'object' ? { ...base.rounds, ...prev.rounds } : base.rounds,
+      days: Array.isArray(prev.days) ? prev.days : base.days,
+      xp: typeof prev.xp === 'number' ? prev.xp : 0,
+    }
   } catch {
     storageOk = false
     return fresh()
@@ -126,9 +133,11 @@ export function streak(days: string[]): number {
 
 export const RANKS = [
   { id: 'rookie', name: 'Rookie', min: 0 },
-  { id: 'detective', name: 'Detective', min: 400 },
-  { id: 'inspector', name: 'Inspector', min: 1000 },
-  { id: 'sherlock', name: 'Sherlock', min: 2000 },
+  // Thresholds fit the content that exists: 5 cases (up to 120 each),
+  // quick rounds and law checks. Raise them as cases are added.
+  { id: 'detective', name: 'Detective', min: 150 },
+  { id: 'inspector', name: 'Inspector', min: 350 },
+  { id: 'sherlock', name: 'Sherlock', min: 550 },
 ]
 
 export function rankFor(xp: number) {

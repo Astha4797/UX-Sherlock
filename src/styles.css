@@ -682,7 +682,7 @@ button.step-pill:not(:disabled):hover { background: rgba(255,255,255,0.7); borde
   .try-grid { grid-template-columns: 1fr; gap: 28px; }
 }
 
-/* ---------- Tiffinly (case 001) app skin ---------- */
+/* ---------- Rechargo (case 001) app skin ---------- */
 .tf { background: linear-gradient(180deg, #fff3ea 0%, #fff8f3 30%, #f7f5f2 100%); color: #1f1b17; }
 .tf-head { display: flex; align-items: center; gap: 10px; padding: 6px 14px 10px; }
 .tf-back { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(60,30,10,.08); flex: none; }

@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, animate, motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { X, BookOpen, Search, ShoppingCart, TrainFront, ShoppingBasket, Wallet, FileText, Check } from 'lucide-react'
+import { X, BookOpen, Search, ShoppingCart, Smartphone, TrainFront, ShoppingBasket, Wallet, FileText, Check } from 'lucide-react'
 import confetti from 'canvas-confetti'
 import { GLOSSARY } from '../data/glossary'
 import { getState } from '../lib/store'
@@ -40,7 +40,7 @@ export function Blobs({ preset = 'morning' }: { preset?: 'morning' | 'sunset' | 
 
 /* ---------- Case icon ---------- */
 export function CaseIcon({ icon, size = 20 }: { icon: string; size?: number }) {
-  const I = { cart: ShoppingCart, train: TrainFront, basket: ShoppingBasket, wallet: Wallet, form: FileText }[icon] ?? Search
+  const I = { phone: Smartphone, cart: ShoppingCart, train: TrainFront, basket: ShoppingBasket, wallet: Wallet, form: FileText }[icon] ?? Search
   return <I size={size} />
 }
 
