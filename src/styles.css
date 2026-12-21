@@ -908,9 +908,9 @@ html[data-theme="paper"] .footer a, html[data-theme="paper"] .footer p { color: 
 html[data-theme="paper"] .eyebrow { display: inline-block; background: var(--night); color: #fff; padding: 3px 8px; border-radius: 6px; }
 html[data-theme="paper"] .h1 .hl, html[data-theme="paper"] .h1 em { background: var(--pop-yellow); }
 
-/* version switcher (preview only) */
-.theme-switch { position: fixed; left: 12px; bottom: 12px; z-index: 200; display: flex; gap: 4px; padding: 4px; background: var(--night); border-radius: 12px; box-shadow: 0 3px 0 rgba(0,0,0,.25); font: 700 12px var(--font-head); }
-.theme-switch span { color: #a3abc6; padding: 6px 6px 6px 8px; align-self: center; }
-.theme-switch button { border: 0; background: transparent; color: #fff; padding: 6px 10px; border-radius: 8px; }
-.theme-switch button.on { background: var(--pop-yellow); color: var(--night); }
-@media (max-width: 860px) { .theme-switch { bottom: 84px; } }
+/* light / dark toggle */
+.theme-toggle { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--surface); border: 2px solid var(--night); box-shadow: 0 2px 0 var(--night); color: var(--ink); }
+.theme-toggle .tt-opt { width: 28px; height: 26px; border-radius: 999px; display: grid; place-items: center; color: var(--muted); transition: background .15s, color .15s; }
+.theme-toggle .tt-opt.on { background: var(--pop-yellow); color: var(--night); }
+.theme-toggle:hover .tt-opt:not(.on) { color: var(--ink); }
+html[data-theme] .nav-links a.active, html[data-theme] .tabbar a.active { color: var(--night); }

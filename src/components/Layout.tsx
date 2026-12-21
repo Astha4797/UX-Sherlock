@@ -1,7 +1,8 @@
 import { useEffect, useId, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Home, FolderSearch, Zap, BookOpen, Award, Star } from 'lucide-react'
+import { Home, FolderSearch, Zap, BookOpen, Award, Star, Sun, Moon } from 'lucide-react'
 import { useStore } from '../lib/store'
+import { setTheme, useTheme } from '../lib/theme'
 import { CASES } from '../data/cases'
 
 // Detective mark: the U is a detective's face in profile (nose, chin, eye) under a
@@ -85,6 +86,7 @@ function Nav() {
           <NavLink to="/casebook">Casebook</NavLink>
         </nav>
         <div className="row">
+          <ThemeToggle />
           <Link to="/casebook" className="xp-chip" aria-label={`${xp} points. Open your casebook`}>
             <span className="tile amber" style={{ width: 22, height: 22, borderRadius: 7 }}><Star size={13} fill="#fff" /></span>
             {xp}
@@ -141,6 +143,23 @@ function Footer() {
         </nav>
       </div>
     </footer>
+  )
+}
+
+export function ThemeToggle() {
+  const theme = useTheme()
+  const dark = theme === 'night'
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={() => setTheme(dark ? 'paper' : 'night')}
+      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      title={dark ? 'Light theme' : 'Dark theme'}
+    >
+      <span className={`tt-opt ${!dark ? 'on' : ''}`}><Sun size={15} /></span>
+      <span className={`tt-opt ${dark ? 'on' : ''}`}><Moon size={15} /></span>
+    </button>
   )
 }
 

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Search, Check, Flame, Lightbulb, Star, Trash2, ArrowRight } from 'lucide-react'
 import { CASES } from '../data/cases'
 import { LAWS, LAW } from '../data/laws'
+import { ThemeToggle } from '../components/Layout'
 import { Blobs, CaseIcon, CountUp, Sheet, useToast } from '../components/ui'
 import { rankFor, resetAll, setReduceMotion, streak, useStore, isStorageOk } from '../lib/store'
 import { Mastery } from './Laws'
@@ -95,7 +96,11 @@ export default function Casebook() {
             <span><b>Reduce motion</b><span className="small muted" style={{ display: 'block' }}>Turns off animations, confetti and count-ups.</span></span>
             <input type="checkbox" checked={s.reduceMotion} onChange={(e) => setReduceMotion(e.target.checked)} style={{ width: 22, height: 22, accentColor: 'var(--blue)' }} />
           </label>
-          <div className="row" style={{ justifyContent: 'space-between', padding: '12px 0 0', borderTop: '1px solid var(--line)', marginTop: 8, flexWrap: 'wrap' }}>
+          <div className="row" style={{ justifyContent: 'space-between', padding: '12px 0', borderTop: '1px solid var(--line)', marginTop: 8 }}>
+            <span><b>Theme</b><span className="small muted" style={{ display: 'block' }}>Light or dark. Saved on this device.</span></span>
+            <ThemeToggle />
+          </div>
+          <div className="row" style={{ justifyContent: 'space-between', padding: '12px 0 0', borderTop: '1px solid var(--line)', flexWrap: 'wrap' }}>
             <span><b>Reset all progress</b><span className="small muted" style={{ display: 'block' }}>Clears cases, points and mastery on this device.</span></span>
             <button className="btn btn-danger btn-sm" onClick={() => setConfirm(true)}><Trash2 size={15} /> Reset</button>
           </div>
