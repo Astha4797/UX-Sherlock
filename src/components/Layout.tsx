@@ -48,8 +48,8 @@ export function LogoMark({ size = 40 }: { size?: number }) {
 export function Logo() {
   return (
     <Link to="/" className="logo" aria-label="UX Sherlock home">
-      <LogoMark />
-      UX Sherlock
+      <LogoMark size={44} />
+      <span className="logo-text">UX Sherlock</span>
     </Link>
   )
 }

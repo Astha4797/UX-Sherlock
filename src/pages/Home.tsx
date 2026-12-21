@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Search, Flame, Lightbulb, Check, X, MousePointerClick, FlaskConical, Wrench, ArrowRight, ShieldCheck, BookOpen, Sparkles, Zap, Target, Timer, ChevronRight } from 'lucide-react'
@@ -14,7 +14,7 @@ const fadeUp = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0
 
 const HERO_HINTS = ['Where would a hungry shopper slow down before paying?', 'Look at the part with the most things to read.', 'Count how many choices people must make.']
 
-function HeroCase() {
+function HeroCase({ intro, after }: { intro: ReactNode; after?: ReactNode }) {
   const [picked, setPicked] = useState<string | null>(null)
   const [won, setWon] = useState(false)
   const [checked, setChecked] = useState(false)
@@ -37,14 +37,9 @@ function HeroCase() {
   }
   const state = won ? 'won' : picked && checked ? 'wrong' : picked ? 'selected' : 'idle'
   return (
-    <div className="hero-case">
-      <div className="hero-case-label">
-        <span className="live"><span className="dot" /> Live case</span>
-        <span className="muted">Food app checkout · 62% quit here</span>
-      </div>
-      <Phone inspect={!won} picked={won || checked ? null : picked} solvedEl={won ? 'payments' : null} wrongEl={checked && !won ? picked : null} onPick={pick} label="Tiffinly checkout. Tap what's broken.">
-        <CheckoutScene fixes={[]} />
-      </Phone>
+    <div className="try-grid">
+      <div className="try-left">
+        {intro}
       <div className="card hero-task" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           {state === 'won' ? (
@@ -63,7 +58,7 @@ function HeroCase() {
               <div className="row" style={{ gap: 10, alignItems: 'flex-start' }}>
                 <span className={`tile sm ${state === 'wrong' ? 'red' : 'blue'}`}>{state === 'wrong' ? <X size={17} /> : <MousePointerClick size={17} />}</span>
                 <div className="grow small" style={{ lineHeight: 1.4 }}>
-                  {state === 'idle' && (<><b style={{ fontSize: 15 }}>Your move: tap what’s broken</b><div className="muted">Pick a part of the phone, then check your answer.</div></>)}
+                  {state === 'idle' && (<><b style={{ fontSize: 15 }}>Your move: tap what’s broken</b><div className="muted idle-sub">Pick a part of the phone, then check your answer.</div></>)}
                   {state === 'selected' && (<><b style={{ fontSize: 15 }}>Selected: {PART_NAMES[picked!] ?? picked}</b><div className="muted">Tap another part to change.</div></>)}
                   {state === 'wrong' && (<><b style={{ fontSize: 15, color: 'var(--red-ink)' }}>Not this one.</b><div className="muted">{wrongMsg[picked!] ?? ''} Tap another part.</div></>)}
                 </div>
@@ -84,6 +79,17 @@ function HeroCase() {
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
+        {after}
+      </div>
+      <div className="hero-case">
+        <div className="hero-case-label">
+          <span className="live"><span className="dot" /> Live case</span>
+          <span className="muted">Tiffinly · food app checkout</span>
+        </div>
+        <Phone inspect={!won} picked={won || checked ? null : picked} solvedEl={won ? 'payments' : null} wrongEl={checked && !won ? picked : null} onPick={pick} label="Tiffinly checkout. Tap what's broken.">
+        <CheckoutScene fixes={[]} />
+      </Phone>
       </div>
     </div>
   )
@@ -112,15 +118,20 @@ export default function Home() {
 
       {/* Try it now: the 30-second playable case */}
       <section className="section try-now">
-        <div className="wrap try-grid">
-          <motion.div {...fadeUp}>
-            <div className="eyebrow" style={{ marginBottom: 10 }}>Try it now · 30 seconds</div>
-            <h2 className="h1">Spot what’s broken.</h2>
-            <p className="lede" style={{ marginTop: 12 }}>62% of people quit this checkout. Tap the part you think is the problem, then check your answer.</p>
-            <Link to="/play" className="btn btn-ink" style={{ marginTop: 20 }}><Zap size={16} /> Or try a 2-minute round</Link>
-          </motion.div>
-          <motion.div {...fadeUp}><HeroCase /></motion.div>
-        </div>
+        <motion.div className="wrap" {...fadeUp}>
+          <HeroCase
+            intro={<>
+              <div className="eyebrow" style={{ marginBottom: 10 }}>Try it now · 30 seconds</div>
+              <h2 className="h1">Spot what’s broken.</h2>
+              <div className="quit-stat">
+                <span className="quit-num">62%</span>
+                <span className="quit-text">of shoppers quit on this checkout. <b>Find out why: tap the part of the phone you think is the problem.</b></span>
+                <ArrowRight className="quit-arrow" size={28} aria-hidden />
+              </div>
+            </>}
+            after={<Link to="/play" className="btn btn-ink" style={{ marginTop: 20 }}><Zap size={16} /> Or try a 2-minute round</Link>}
+          />
+        </motion.div>
       </section>
 
       {/* How a case works */}
