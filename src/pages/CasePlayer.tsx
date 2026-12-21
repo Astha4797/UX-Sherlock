@@ -75,7 +75,7 @@ function Player({ c }: { c: CaseDef }) {
             </div>
             <span>{step < 5 ? `${step + 1}/5 · ${STEPS[step]}` : 'Solved'}</span>
           </div>
-          <span className="tag hide-sm" style={{ background: '#fff' }}>Case {c.num}</span>
+          <span className="tag hide-sm">Case {c.num}</span>
         </div>
       </div>
 
@@ -469,7 +469,7 @@ function CulpritStep({ c, p, onNext }: { c: CaseDef; p: CaseProgress; onNext: ()
               aria-label="Part of the screen"
               value={picked ?? ''}
               onChange={(e) => { setPicked(e.target.value || null); setFb(null) }}
-              style={{ width: '100%', minHeight: 48, borderRadius: 14, border: `1.5px solid ${picked ? 'var(--blue)' : 'var(--line)'}`, padding: '0 14px', fontSize: 15, background: '#fff', fontFamily: 'inherit' }}
+              style={{ width: '100%', minHeight: 48, borderRadius: 14, border: `1.5px solid ${picked ? 'var(--blue)' : 'var(--line)'}`, padding: '0 14px', fontSize: 15, background: 'var(--well)', color: 'var(--ink)', fontFamily: 'inherit' }}
             >
               <option value="">Choose a part of the screen…</option>
               {c.elements.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
@@ -688,7 +688,7 @@ function TestStep({ c, p, lawName }: { c: CaseDef; p: CaseProgress; lawName: str
             <SimLabel />
           </div>
           <div className="ab-bars">
-            {[{ label: 'A · Original', v: res.before, col: '#c9d0dc' }, { label: 'B · Your fix', v: res.after, col: res.pass ? 'var(--green)' : 'var(--amber)' }].map((b, i) => (
+            {[{ label: 'A · Original', v: res.before, col: '#5b6a92' }, { label: 'B · Your fix', v: res.after, col: res.pass ? 'var(--green)' : 'var(--amber)' }].map((b, i) => (
               <div className="ab-col" key={b.label}>
                 <span className="ab-num"><CountUp to={b.v} decimals={c.lowerIsBetter ? 1 : 0} suffix="%" /></span>
                 <motion.div className="ab-bar" style={{ background: b.col, height: `${Math.max(6, (b.v / Math.max(res.before, res.after)) * 150)}px`, transformOrigin: 'bottom' }} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: i * 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} />
@@ -746,7 +746,7 @@ function Report({ c, p }: { c: CaseDef; p: CaseProgress }) {
   return (
     <div style={{ maxWidth: 820, margin: '0 auto', padding: '32px 0 64px' }}>
       <motion.div className="card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} style={{ overflow: 'hidden' }}>
-        <div style={{ padding: '36px 32px 28px', background: 'linear-gradient(135deg, #eef4ff, #f4f0ff 50%, #fff4ea)', textAlign: 'center' }}>
+        <div style={{ padding: '36px 32px 28px', background: 'var(--surface-2)', textAlign: 'center' }}>
           <div className="eyebrow" style={{ marginBottom: 10 }}>Case {c.num} · Solved</div>
           <h1 className="h1" style={{ marginBottom: 14 }}>{c.title}</h1>
           <div className="stars" style={{ justifyContent: 'center', marginBottom: 12 }} aria-label={`${p.stars ?? 1} of 3 stars`}>

@@ -10,7 +10,7 @@ export function Mastery({ n }: { n: number }) {
   return (
     <span className="row" style={{ gap: 3 }} aria-label={`Mastery ${n} of 3`}>
       {[0, 1, 2].map((i) => (
-        <span key={i} style={{ width: 14, height: 5, borderRadius: 3, background: i < n ? 'var(--green)' : '#dde2ea' }} />
+        <span key={i} style={{ width: 14, height: 5, borderRadius: 3, background: i < n ? 'var(--green)' : 'rgba(255,255,255,0.14)' }} />
       ))}
     </span>
   )

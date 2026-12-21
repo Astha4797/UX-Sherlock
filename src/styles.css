@@ -1,40 +1,65 @@
 :root {
-  --blue: #3d7bff;
-  --blue-deep: #2a63e6;
-  --blue-soft: #e8f0ff;
-  --green: #1faf68;
-  --green-soft: #e3f6ec;
-  --amber: #f5b42a;
-  --amber-ink: #a86d00;
-  --amber-soft: #fff4d9;
-  --red: #ef4f4c;
-  --red-soft: #fde9e8;
-  --violet: #8c7bff;
-  --violet-ink: #6a57f0;
-  --violet-soft: #efecff;
-  --ink: #14161c;
-  --ink-2: #3b404c;
-  --muted: #646b7a;
-  --line: #e5e8ef;
-  --mist: #f3f5f9;
-  --white: #ffffff;
-  --sky: #a9ccf2;
-  --butter: #ffe08a;
-  --peach: #ffb27a;
-  --pink: #ff7ea6;
-  --lilac: #d9cfff;
-  --shadow-sm: 0 1px 2px rgba(20, 22, 28, 0.05), 0 2px 8px rgba(20, 22, 28, 0.04);
-  --shadow: 0 2px 4px rgba(20, 22, 28, 0.04), 0 12px 32px rgba(20, 22, 28, 0.07);
-  --shadow-lg: 0 4px 8px rgba(20, 22, 28, 0.04), 0 24px 60px rgba(20, 22, 28, 0.12);
+  /* Case room palette (2026-12-21): taken from the hero room illustration.
+     Big surfaces in the blue family, warm only on a few accents,
+     yellow only on the one main button per section. */
+  --night: #0b1030;      /* ink: borders, hard shadows, phone frames */
+  --page: #111c40;       /* page background (room wall in shadow) */
+  --surface: #1a2c5c;    /* cards */
+  --surface-2: #22396f;  /* raised / hover */
+  --well: #142350;       /* recessed areas inside cards */
+  --cta: #ffd36b;        /* the one main button */
+  --blue: #6f93f0;
+  --blue-deep: #a9bce8;  /* links and active text on dark */
+  --blue-soft: rgba(111, 147, 240, 0.16);
+  --green: #3fae8a;      /* solved (plant green) */
+  --green-ink: #86dcbd;
+  --green-soft: rgba(63, 174, 138, 0.16);
+  --amber: #f29a3e;      /* lantern flame: stars, hints */
+  --amber-ink: #ffcf95;
+  --amber-soft: rgba(242, 154, 62, 0.14);
+  --red: #e2564f;        /* culprit (rug red) */
+  --red-ink: #ff9a90;
+  --red-soft: rgba(226, 86, 79, 0.16);
+  --violet: #8fa6ec;     /* Sherlock: a light blue, not a new hue */
+  --violet-ink: #bfd0ff;
+  --violet-soft: rgba(143, 166, 236, 0.14);
+  --wood: #7a4a22;
+  --ink: #f4f6ff;        /* main text */
+  --ink-2: #d3daf2;
+  --muted: #a3abc6;
+  --line: rgba(169, 188, 232, 0.16);
+  --mist: var(--well);
+  --white: var(--surface);
+  --sky: #2d4a8e;
+  --butter: #ffe7b0;
+  --peach: #d64f48;
+  --pink: #d64f48;
+  --lilac: #3a5ca8;
+  --shadow-sm: 0 2px 0 var(--night);
+  --shadow: 0 4px 0 var(--night);
+  --shadow-lg: 0 6px 0 var(--night);
   --r-sm: 10px;
-  --r: 16px;
-  --r-lg: 24px;
-  --r-xl: 32px;
+  --r: 14px;
+  --r-lg: 18px;
+  --r-xl: 24px;
   --font-head: 'Inter Tight Variable', 'Inter Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --maxw: 1180px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+/* Inside phone screens the apps keep their own light, real-app look */
+.phone-screen, .phone-gate, .gate-card, .mini-screen {
+  color: #14161c;
+  --ink: #14161c; --ink-2: #3b404c; --muted: #646b7a; --line: #e5e8ef; --mist: #f3f5f9; --white: #ffffff;
+  --blue: #3d7bff; --blue-deep: #2a63e6; --blue-soft: #e8f0ff; --green: #1faf68; --green-soft: #e3f6ec;
+  --amber: #f5b42a; --amber-ink: #a86d00; --amber-soft: #fff4d9; --red: #ef4f4c; --red-soft: #fde9e8;
+  --violet: #8c7bff; --violet-ink: #6a57f0; --violet-soft: #efecff;
+  --shadow-sm: 0 1px 2px rgba(20,22,28,.05), 0 2px 8px rgba(20,22,28,.04);
+  --shadow: 0 2px 4px rgba(20,22,28,.04), 0 12px 32px rgba(20,22,28,.07);
+  --shadow-lg: 0 4px 8px rgba(20,22,28,.04), 0 24px 60px rgba(20,22,28,.12);
   color-scheme: light;
 }
 
@@ -42,7 +67,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--mist);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
@@ -645,3 +670,146 @@ button.step-pill:not(:disabled):hover { background: rgba(255,255,255,0.7); borde
   .room-title { font-size: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .btn-game { transition: none; } }
+
+/* =====================================================================
+   Case room skin (2026-12-21)
+   The whole site follows the hero room: deep blue surfaces, ink outlines
+   with hard drop shadows (like the "Browse all cases" button), flat icon
+   tiles in the blue family, warm colour only for culprit red, lantern
+   orange and wood, and yellow only on the main button.
+   ===================================================================== */
+.skip-link { background: var(--night); }
+.h-hero, .h1 { text-shadow: 0 3px 0 var(--night); }
+.lucide { stroke-width: 2.25; }
+.phone-screen .lucide, .gate-card .lucide { stroke-width: 2; }
+
+/* buttons: chunky, ink border, hard shadow that presses down */
+.btn {
+  border: 3px solid var(--night); border-radius: 14px; box-shadow: 0 4px 0 var(--night);
+  font-family: var(--font-head); font-weight: 700;
+  transition: transform .12s, box-shadow .12s, background .15s, opacity .15s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 0 var(--night); }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--night); }
+.btn:disabled { box-shadow: 0 2px 0 var(--night); }
+.btn-primary, .btn-primary:hover:not(:disabled) { --bg: var(--cta); --fg: var(--night); background: var(--cta); }
+.btn-primary { box-shadow: 0 4px 0 var(--night); }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 6px 0 var(--night); }
+.btn-primary:disabled { --bg: var(--surface-2); --fg: var(--muted); background: var(--surface-2); opacity: 1; }
+.btn-ink { --bg: #2d4a8e; --fg: #fff; box-shadow: 0 4px 0 var(--night); }
+.btn-ink:hover:not(:disabled) { box-shadow: 0 6px 0 var(--night); }
+.btn-ghost { --bg: var(--surface); --fg: var(--ink); border-color: var(--night); box-shadow: 0 4px 0 var(--night); }
+.btn-ghost:hover:not(:disabled) { border-color: var(--night); background: var(--surface-2); }
+.btn-violet { --bg: #2a4380; --fg: var(--violet-ink); }
+.btn-danger { --bg: var(--surface); --fg: var(--red-ink); border-color: var(--night); }
+.btn-sm { border-width: 2px; box-shadow: 0 3px 0 var(--night); border-radius: 11px; }
+.btn-sm:hover:not(:disabled) { box-shadow: 0 4px 0 var(--night); }
+.btn-sm:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--night); }
+.link-btn { color: var(--blue-deep); }
+a { color: var(--blue-deep); }
+
+/* quiet, non-clickable labels */
+.pill { background: rgba(255,255,255,.06); border: 0; color: var(--ink-2); }
+.tag { background: rgba(255,255,255,.08); color: var(--ink-2); }
+.sim-label { background: transparent; border-color: rgba(169,188,232,.35); color: var(--muted); }
+.status.green { color: var(--green-ink); } .status.amber { color: var(--amber-ink); } .status.blue { color: var(--blue-deep); } .status.red { color: var(--red-ink); }
+.dot.grey { background: #5b6a92; }
+
+/* cards */
+.card { background: var(--surface); border: 2px solid var(--night); box-shadow: 0 4px 0 var(--night); }
+.lift { transition: transform .15s, box-shadow .15s; }
+.lift:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--night); }
+.inner { background: var(--well); }
+
+/* icon tiles: flat fills, blue family, warm only where it means something */
+.tile { color: #fff; box-shadow: none !important; }
+.tile.blue { background: #3a5ca8; }
+.tile.violet { background: #4166b6; }
+.tile.green { background: #2e7d6a; }
+.tile.red { background: #c9443e; }
+.tile.amber { background: var(--wood); color: #ffe7b0; }
+.tile.ink { background: var(--night); }
+.tile.soft { background: var(--well); color: var(--blue-deep); }
+
+/* nav, tabs, footer */
+.nav.scrolled { background: rgba(17, 28, 64, .88); box-shadow: 0 2px 0 var(--night); }
+.nav-links a { color: var(--ink-2); }
+.nav-links a:hover { background: rgba(255,255,255,.06); }
+.nav-links a.active { color: #fff; background: var(--surface-2); box-shadow: none; }
+.logo { color: var(--ink); }
+.logo-mark [fill="#14161c"] { fill: var(--ink); }
+.logo-mark [stroke="#14161c"] { stroke: var(--ink); }
+.xp-chip { background: var(--surface); border: 2px solid var(--night); color: var(--ink); }
+@media (max-width: 860px) {
+  .tabbar { background: rgba(17, 28, 64, .95); border-top: 2px solid var(--night); }
+  .tabbar a { color: var(--muted); }
+  .tabbar a.active { color: #fff; background: rgba(255,255,255,.08); }
+  .sticky-cta { background: linear-gradient(to top, rgba(17,28,64,1) 60%, rgba(17,28,64,0)); }
+}
+.footer { border-top: 2px solid var(--night); background: #0e1735; }
+.footer a { color: var(--ink-2); }
+.footer a:hover { color: #fff; }
+
+/* background glows: faint, blue, like light in the room */
+.blob { opacity: .28; }
+.blob.butter { opacity: .06; }
+.blob.peach, .blob.pink { opacity: 0; }
+.blob.lilac { opacity: .3; }
+
+/* phones sit in the room like objects */
+.phone { background: var(--night); box-shadow: 0 0 0 2px #2a3a6a, 0 6px 0 #070b22, 0 30px 60px rgba(0,0,0,.4); }
+.phone-notch { background: var(--night); }
+
+/* case player */
+.player-top { background: rgba(17, 28, 64, .92); border-bottom: 2px solid var(--night); }
+.step-pill .num { background: rgba(255,255,255,.1); color: var(--ink-2); }
+.step-pill.done { color: var(--green-ink); }
+.step-pill.current { background: var(--surface); color: #fff; border: 2px solid var(--night); box-shadow: 0 2px 0 var(--night); }
+button.step-pill:not(:disabled):hover { background: rgba(255,255,255,.08); }
+@media (max-width: 860px) { .step-bars span { background: rgba(255,255,255,.12); } }
+.mystery { color: var(--red-ink); }
+.task { color: #d6e1ff; }
+.feedback.bad { color: var(--red-ink); }
+.feedback.good { color: var(--green-ink); }
+.feedback.info { color: var(--amber-ink); }
+.choice { background: var(--well); border: 2px solid transparent; }
+.choice:hover:not(:disabled) { border-color: #3a5ca8; }
+.choice.on { border-color: var(--blue); background: var(--blue-soft); }
+.choice .check, .choice .radio-dot { border-color: rgba(169,188,232,.4); }
+.tabs { background: var(--well); }
+.tabs button.on { background: var(--surface-2); color: #fff; box-shadow: 0 2px 0 var(--night); }
+.quote { background: var(--well); }
+.sherlock { background: var(--violet-soft); border: 1px solid rgba(143,166,236,.28); }
+.hint { background: var(--well); box-shadow: none; }
+.term:hover { color: var(--violet-ink); }
+.sheet-backdrop { background: rgba(5, 8, 25, .6); }
+.sheet { background: var(--surface); border: 2px solid var(--night); box-shadow: 0 6px 0 var(--night); }
+@media (max-width: 640px) { .sheet { border-bottom: 0; } }
+.sheet-close { background: var(--well); }
+.toast { background: var(--night); border: 2px solid #2d4a8e; }
+
+/* case cards and boards */
+.case-card.featured { background: #2d4a8e; color: #fff; border: 2px solid var(--night); box-shadow: 0 4px 0 var(--night); }
+.case-card.featured.lift:hover { box-shadow: 0 7px 0 var(--night); }
+.case-card.featured .tag { background: rgba(255,255,255,.14); color: #fff; }
+.case-card.locked { background: transparent; border: 2px dashed rgba(169,188,232,.25); box-shadow: none; }
+.digit { background: var(--well); }
+.featured .digit { background: rgba(255,255,255,.14); color: #fff; }
+.progress { background: rgba(255,255,255,.1); }
+.folder { color: var(--ink); border: 2px solid var(--night); box-shadow: 0 4px 0 var(--night); }
+.folder::before { top: -12px; left: -2px; }
+.folder:hover { box-shadow: 0 7px 0 var(--night); }
+.folder .muted { color: var(--ink-2); }
+.folder.c0 { background: #2a4380; } .folder.c1 { background: #22396f; } .folder.c2 { background: #314f93; }
+.folder.c3 { background: #263f7a; } .folder.c4 { background: #2d4a8e; } .folder.c5 { background: #1f3468; }
+.list-row:hover { background: rgba(255,255,255,.04); }
+.star { color: rgba(255,255,255,.18); }
+.rate-btn { background: var(--well); border: 2px solid var(--night); color: var(--ink); }
+.rate-btn.on { background: var(--amber); border-color: var(--night); color: var(--night); }
+.ab-track { background: var(--well); }
+.ab-bar.old { background: #5b6a92; }
+.green-ink { color: var(--green-ink); }
+.hint-btn { --bg: var(--amber-soft); --fg: var(--amber-ink); }
+.hero-hint { color: var(--amber-ink); }
+input, textarea, select { color: var(--ink); }
+input::placeholder { color: var(--muted); }

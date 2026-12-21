@@ -71,7 +71,7 @@ export default function Casebook() {
                   <Link key={c.slug} to={`/cases/${c.slug}`} className="list-row">
                     <span className="tile soft sm"><CaseIcon icon={c.icon} size={17} /></span>
                     <span className="grow"><b style={{ display: 'block' }}>{c.title}</b><span className="small muted">{LAW[c.law].name}{p.result ? ` · ${p.result.before}% → ${p.result.after}%` : ''}</span></span>
-                    <span className="row" style={{ gap: 2 }}>{[1, 2, 3].map((i) => <Star key={i} size={14} fill={i <= (p.stars ?? 0) ? 'var(--amber)' : '#e1e4eb'} color={i <= (p.stars ?? 0) ? 'var(--amber)' : '#e1e4eb'} />)}</span>
+                    <span className="row" style={{ gap: 2 }}>{[1, 2, 3].map((i) => <Star key={i} size={14} fill={i <= (p.stars ?? 0) ? 'var(--amber)' : 'rgba(255,255,255,0.18)'} color={i <= (p.stars ?? 0) ? 'var(--amber)' : 'rgba(255,255,255,0.18)'} />)}</span>
                     <b className="small" style={{ minWidth: 44, textAlign: 'right' }}>{p.points}</b>
                   </Link>
                 )
@@ -106,7 +106,7 @@ export default function Casebook() {
       <Sheet open={confirm} onClose={() => setConfirm(false)} label="Reset progress">
         <h3 className="h2" style={{ fontSize: 24, marginBottom: 8 }}>Reset everything?</h3>
         <p className="muted" style={{ marginBottom: 14 }}>This deletes all your cases, points and mastery on this device. It can’t be undone. Type RESET to confirm.</p>
-        <input value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="Type RESET to confirm" style={{ width: '100%', minHeight: 46, borderRadius: 12, border: '1.5px solid var(--line)', padding: '0 12px', fontSize: 15, marginBottom: 14, fontFamily: 'inherit' }} />
+        <input value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="Type RESET to confirm" style={{ width: '100%', minHeight: 46, borderRadius: 12, border: '1.5px solid var(--line)', padding: '0 12px', fontSize: 15, marginBottom: 14, fontFamily: 'inherit', background: 'var(--well)', color: 'var(--ink)' }} />
         <div className="row" style={{ justifyContent: 'flex-end', gap: 8 }}>
           <button className="btn btn-ghost" onClick={() => setConfirm(false)}>Cancel</button>
           <button className="btn btn-danger" disabled={typed !== 'RESET'} onClick={() => { resetAll(); setConfirm(false); setTyped(''); toast('Progress reset.') }}>Reset</button>

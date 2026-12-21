@@ -65,7 +65,7 @@ function HeroCase() {
                 <div className="grow small" style={{ lineHeight: 1.4 }}>
                   {state === 'idle' && (<><b style={{ fontSize: 15 }}>Your move: tap what’s broken</b><div className="muted">Pick a part of the phone, then check your answer.</div></>)}
                   {state === 'selected' && (<><b style={{ fontSize: 15 }}>Selected: {PART_NAMES[picked!] ?? picked}</b><div className="muted">Tap another part to change.</div></>)}
-                  {state === 'wrong' && (<><b style={{ fontSize: 15, color: '#8e1f1d' }}>Not this one.</b><div className="muted">{wrongMsg[picked!] ?? ''} Tap another part.</div></>)}
+                  {state === 'wrong' && (<><b style={{ fontSize: 15, color: 'var(--red-ink)' }}>Not this one.</b><div className="muted">{wrongMsg[picked!] ?? ''} Tap another part.</div></>)}
                 </div>
                 {hints < 3 && (
                   <button className="btn btn-sm hint-btn" onClick={() => setHints((h) => h + 1)} aria-label={hints ? 'Next hint' : 'Get a hint'}>
