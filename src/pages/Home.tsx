@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import roomSvg from '../assets/case-room.svg?raw'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Search, Flame, Lightbulb, Check, X, MousePointerClick, FlaskConical, Wrench, ArrowRight, ShieldCheck, BookOpen, Sparkles, Zap, Target, Timer, ChevronRight } from 'lucide-react'
@@ -88,13 +89,59 @@ function HeroCase() {
     </div>
   )
 }
+
+/** The hero's illustrated room. Each tagged object (data-near) reacts when the pointer comes close to it. */
+function RoomArt() {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const host = ref.current
+    const svg = host?.querySelector('svg')
+    const section = host?.closest('section')
+    if (!host || !svg || !section) return
+    const mq = window.matchMedia('(max-width: 760px)')
+    const fit = () => svg.setAttribute('preserveAspectRatio', mq.matches ? 'xMaxYMid slice' : 'xMinYMid slice')
+    fit()
+    mq.addEventListener('change', fit)
+    const items = Array.from(svg.querySelectorAll<SVGGraphicsElement>('[data-near]')).map((el) => {
+      const b = el.getBBox()
+      return { name: el.dataset.near ?? '', x: b.x + b.width / 2, y: b.y + b.height / 2, r: Math.max(b.width, b.height) / 2 + 60 }
+    })
+    let raf = 0
+    const move = (e: PointerEvent) => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const m = svg.getScreenCTM()
+        if (!m) return
+        const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse())
+        let best = '', bestD = Infinity
+        for (const it of items) {
+          const d = Math.hypot(p.x - it.x, p.y - it.y) / it.r
+          if (d < 1 && d < bestD) { best = it.name; bestD = d }
+        }
+        if (best) svg.dataset.near = best
+        else delete svg.dataset.near
+      })
+    }
+    const leave = () => { cancelAnimationFrame(raf); delete svg.dataset.near }
+    section.addEventListener('pointermove', move)
+    section.addEventListener('pointerleave', leave)
+    return () => {
+      cancelAnimationFrame(raf)
+      mq.removeEventListener('change', fit)
+      section.removeEventListener('pointermove', move)
+      section.removeEventListener('pointerleave', leave)
+    }
+  }, [])
+  return <div ref={ref} className="room-art room-svg" aria-hidden dangerouslySetInnerHTML={{ __html: roomSvg }} />
+}
+
 export default function Home() {
   const cases = useStore((s) => s.cases)
 
   return (
     <>
       <section className="hero room-hero">
-        <img className="room-art" src="/case-room.svg" alt="" aria-hidden />
+        <RoomArt />
         <div className="room-shade" aria-hidden />
         <div className="wrap room-inner">
           <motion.h1 className="room-title" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>

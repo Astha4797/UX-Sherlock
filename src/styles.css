@@ -624,7 +624,8 @@ button.step-pill:not(:disabled):hover { background: rgba(255,255,255,0.7); borde
 
 /* Home hero: the case room (illustrated basement) */
 .room-hero { padding: 0; min-height: clamp(520px, 56.67vw, 900px); display: flex; align-items: center; overflow: hidden; background: #111829; color: #fff; }
-.room-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; filter: saturate(1.15) brightness(.72); }
+.room-art { position: absolute; inset: 0; width: 100%; height: 100%; filter: saturate(1.15) brightness(.72); }
+.room-art svg { display: block; width: 100%; height: 100%; }
 .room-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,26,66,.85) 0%, rgba(14,26,66,.45) 38%, rgba(14,26,66,0) 55%); }
 .room-inner { position: relative; z-index: 1; padding-block: 64px; width: 100%; max-width: none; padding-inline: max(5vw, 20px); }
 .room-inner > * { max-width: min(36vw, 560px); }
@@ -638,10 +639,71 @@ button.step-pill:not(:disabled):hover { background: rgba(255,255,255,0.7); borde
 .btn-game:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 @media (max-width: 760px) {
   .room-hero { flex-direction: column; align-items: stretch; min-height: 0; background: linear-gradient(#111829, #1D2844); }
-  .room-art { position: relative; order: 2; height: auto; aspect-ratio: 730 / 560; object-position: 92% 50%; }
+  .room-art { position: relative; order: 2; height: auto; aspect-ratio: 730 / 560; }
   .room-shade { display: none; }
   .room-inner { order: 1; padding-block: 36px 28px; }
   .room-inner > *, .room-inner > .room-lede { max-width: none; }
   .room-title { font-size: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .btn-game { transition: none; } }
+
+/* Case room: ambient loops */
+.room-svg .lantern { transform-origin: 640px 60px; animation: cr-swing 4.5s ease-in-out infinite; }
+.room-svg .glow { animation: cr-flick 3.2s ease-in-out infinite; }
+.room-svg .beam { animation: cr-beam 7s ease-in-out infinite; transition: opacity .4s; }
+.room-svg .hand-m { transform-origin: 584px 150px; animation: cr-spin 12s linear infinite; }
+.room-svg .hand-h { transform-origin: 584px 150px; animation: cr-spin 144s linear infinite; }
+.room-svg .steam { opacity: 0; animation: cr-steam 3s ease-out infinite; }
+.room-svg .s2 { animation-delay: 1.5s; }
+.room-svg .type { stroke-dasharray: 70; stroke-dashoffset: 70; animation: cr-type 6s ease-in-out infinite; }
+.room-svg .t2 { animation-delay: .7s; } .room-svg .t3 { animation-delay: 1.4s; }
+.room-svg .vine { transform-origin: 790px 62px; animation: cr-sway 6s ease-in-out infinite; }
+.room-svg .sway { transform-origin: 1156px 612px; animation: cr-sway 5s ease-in-out infinite; }
+.room-svg .ring { stroke-dasharray: 100; stroke-dashoffset: 100; animation: cr-ring 6s ease-in-out infinite; }
+.room-svg .string { stroke-dasharray: 6 6; animation: cr-march 2.5s linear infinite; }
+.room-svg .dust { opacity: 0; animation: cr-dust 9s ease-in-out infinite; }
+.room-svg .d1 { animation-delay: -2s; } .room-svg .d2 { animation-delay: -4s; } .room-svg .d3 { animation-delay: -6s; } .room-svg .d4 { animation-delay: -7.5s; }
+@keyframes cr-swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes cr-flick { 0%, 100% { opacity: 1; } 20% { opacity: .82; } 23% { opacity: .96; } 50% { opacity: .78; } 53% { opacity: .98; } 80% { opacity: .86; } }
+@keyframes cr-beam { 0%, 100% { opacity: .6; } 50% { opacity: .38; } }
+@keyframes cr-spin { to { transform: rotate(360deg); } }
+@keyframes cr-steam { 0% { opacity: 0; transform: translateY(6px); } 30% { opacity: .75; } 100% { opacity: 0; transform: translateY(-16px); } }
+@keyframes cr-type { 0% { stroke-dashoffset: 70; } 25%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 70; } }
+@keyframes cr-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@keyframes cr-ring { 0% { stroke-dashoffset: 100; opacity: 1; } 35%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes cr-march { to { stroke-dashoffset: -24; } }
+@keyframes cr-dust { 0% { opacity: 0; transform: translate(0, 10px); } 20% { opacity: .85; } 80% { opacity: .6; } 100% { opacity: 0; transform: translate(18px, -60px); } }
+
+/* Case room: each object reacts when the cursor comes near */
+.room-svg :is(.clock, .poster, .nt, .laptop, .cushion, .topbook, .balls, .chai) { transform-box: fill-box; transform-origin: center; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.room-svg .poster { transform-origin: 50% 0; }
+.room-svg svg[data-near="lantern"] .lantern { animation: cr-swing-big 1.2s ease-in-out infinite; }
+.room-svg svg[data-near="lantern"] .glow { animation: cr-flick .5s steps(2) infinite; }
+.room-svg svg[data-near="lantern"] .beam { animation: none; opacity: .95; }
+.room-svg svg[data-near="clock"] .clock { transform: scale(1.1); }
+.room-svg svg[data-near="clock"] .hand-m { animation-duration: .7s; }
+.room-svg svg[data-near="clock"] .hand-h { animation-duration: 8s; }
+.room-svg svg[data-near="poster"] .poster { animation: cr-wobble .7s ease-in-out infinite; }
+.room-svg svg[data-near="board"] .nt { transform: translateY(-7px) scale(1.04); }
+.room-svg svg[data-near="board"] .nt:nth-child(odd) { transform: translateY(-4px) rotate(-3deg) scale(1.04); }
+.room-svg svg[data-near="board"] .ring { animation-duration: 1.4s; stroke-width: 6; }
+.room-svg svg[data-near="board"] .string { animation-duration: .5s; }
+.room-svg svg[data-near="laptop"] .laptop { transform: translateY(-4px); }
+.room-svg svg[data-near="laptop"] .type { animation-duration: 1.1s; }
+.room-svg svg[data-near="laptop"] .scrglow { transform: scale(1.35); transform-box: fill-box; transform-origin: center; }
+.room-svg .scrglow { transition: transform .4s; }
+.room-svg svg[data-near="chai"] .chai { transform: scale(1.15); }
+.room-svg svg[data-near="chai"] .steam { animation-duration: .9s; stroke-width: 3; }
+.room-svg svg[data-near="chair"] .cushion { animation: cr-hop .5s ease-in-out infinite; }
+.room-svg svg[data-near="books"] .topbook { transform: translate(6px, -16px) rotate(-10deg); }
+.room-svg svg[data-near="bin"] .balls { animation: cr-hop .4s ease-in-out infinite; }
+.room-svg svg[data-near="plant"] .sway { animation-duration: .8s; }
+.room-svg svg[data-near="vine"] .vine { animation-duration: .9s; }
+@keyframes cr-swing-big { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes cr-wobble { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes cr-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) {
+  .room-svg * { animation: none !important; transition: none !important; }
+  .room-svg :is(.steam, .dust) { opacity: .6; }
+  .room-svg :is(.type, .ring) { stroke-dashoffset: 0; }
+}
