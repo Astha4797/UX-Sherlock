@@ -101,7 +101,7 @@ export default function Home() {
             Bad design<br />leaves clues.
           </motion.h1>
           <motion.p className="room-lede" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
-            Solve mysteries hidden in real apps. Spot what’s broken, fix it, and learn the UX laws behind it.
+            Solve mysteries hidden in real apps. Spot what’s broken and learn the UX laws behind it.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.6 }}>
             <Link to="/cases" className="btn-game">Browse all cases <ArrowRight size={18} /></Link>
